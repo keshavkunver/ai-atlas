@@ -1,0 +1,5 @@
+# Bundled map provenance
+
+`countries-110m.json` is world-atlas v2, downloaded from https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json on 2026-12-03. It is a TopoJSON conversion of Natural Earth's 1:110m country polygons. Natural Earth geography is public domain (https://www.naturalearthdata.com/about/terms-of-use/); world-atlas uses ISC (https://github.com/topojson/world-atlas). Borders and disputed territories are cartographic references rather than a political position.
+
+Infrastructure is a small curated selection, not an exhaustive inventory. Official location pages were opened on 2026-12-03. Points are deliberately rounded city/region references and do not identify secure facilities. Cloud-region presence does not establish accelerator or model availability. ASML is an equipment/R&D hub, not a chip foundry. No capacity, energy, water, cooling, utilization, or network route is inferred. Unknown values stay unknown. Omitted power/water/cable layers have no licensed or sufficiently specific bundled dataset; no nonfunctional layer toggles are shown.
