@@ -1,0 +1,18 @@
+# AI Atlas — shared development instructions
+
+Read this file, PROGRESS.md, and docs/ai/CURRENT_PLAN.md before changes. Workspace rules in ../AGENTS.md apply when available. CLAUDE.md imports this file; keep one source of truth.
+
+## Product and constraints
+An educational, local-first AI infrastructure explorer. No authentication, paid services, keys, database, real model calls, or fabricated operational statistics. Never publish or deploy without explicit user authorization. All synthetic diagrams and scenarios must be labeled. Cloud-region coordinates are approximate region/city references, never exact facility locations.
+
+## Architecture
+Next.js App Router, React, strict TypeScript. The application shell owns navigation, explanation mode, shared inspector, and semantic level. Feature modules expose default components consuming FeatureProps from src/types/atlas.ts. Pure numerical logic lives in src/lib; content and provenance are separate from rendering. Bundled SVG geography and interactive architecture diagrams provide an offline, accessible fallback without WebGL. Keep browser-only code in client components.
+
+## Conventions
+Use descriptive names, typed public interfaces, functional React components, semantic HTML, accessible labels, visible focus and reduced-motion support. CSS tokens in src/app/globals.css. Dark scientific canvas; blue information, amber power, cyan cooling, purple compute, green renewables. No dead controls or unfinished active navigation.
+
+## Development
+Node 20.9+; npm install; npm run dev (port 3005). Do not change pinned ports. npm test, npm run typecheck, npm run lint, npm run build; npm run test:e2e for browser flows. Tests must cover formulas, invalid inputs, graph relationships and navigation. Never share node_modules between worktrees.
+
+## Collaboration
+Use independent codex/* or claude/* branches/worktrees for simultaneous tasks. Preserve other's changes. Primary agent integrates commits. Update PROGRESS.md and docs/ai/CURRENT_PLAN.md after material work; record architecture rationale in docs/engineering-decisions.md. Do not claim tests ran without evidence. Do not put credentials in docs.
