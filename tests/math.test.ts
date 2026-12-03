@@ -8,3 +8,5 @@ it('computes scaled causal attention without looking ahead',()=>{const a=attenti
 it('calculates cosine similarity and cache size',()=>{expect(cosineSimilarity([1,0],[0,1])).toBe(0);expect(kvCacheBytes(2,10,4,8,2)).toBe(2560);expect(()=>cosineSimilarity([0],[1])).toThrow();});
 });
 it('rejects nonfinite values, ragged matrices and invalid sampling controls',()=>{expect(()=>multiply([[1],[2,3]],[[1]])).toThrow();expect(()=>softmax([Infinity])).toThrow();expect(()=>samplingDistribution([1,2],1,0,1)).toThrow();expect(()=>samplingDistribution([1,2],1,2,0)).toThrow();expect(()=>attention([[1,2]],[[1]],[[1]])).toThrow();expect(()=>kvCacheBytes(1,-1,1,1,1)).toThrow();});
+it('rejects finite inputs that overflow matrix products or cache storage',()=>{expect(()=>multiply([[1e308]],[[2]])).toThrow('numeric');expect(()=>kvCacheBytes(1e308,2,1,1,1)).toThrow('numeric');});
+it('computes cosine similarity for very large and very small finite vectors',()=>{expect(cosineSimilarity([1e200,1e200],[1e200,1e200])).toBeCloseTo(1);expect(cosineSimilarity([1e-250,0],[1e-250,0])).toBeCloseTo(1);expect(cosineSimilarity([1e200,0],[-1e200,0])).toBeCloseTo(-1);});
