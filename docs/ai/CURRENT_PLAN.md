@@ -1,25 +1,40 @@
 # AI Atlas implementation plan
 
 ## Goal and specification
+
 Build the supplied AI Atlas brief, prioritizing all P0 features. Original specification: docs/product-brief.md. No external deployment or repository publication.
 
 ## Architecture and contracts
+
 Next.js App Router with strict TS; src/types/atlas.ts defines FeatureProps, Inspection, Source, Level and Mode. Feature components are client components accepting {technical,onInspect,onNavigate}; they report objects to the shared inspector. Seven semantic levels are distinct from geographical zoom. Main shell uses URL state for shareable mode/level and persistent explanation preference.
 
 ## Design
+
 Canvas-first scientific atlas: #080e17 background, #0e1927 panels, #243447 borders, #72b4ff network, #a898ff computation, #edb96b power. System sans with monospace only for numerical annotations. Persistent slim left navigation, map-dominant center, contextual right inspector, lower semantic level rail. Mobile navigation scrolls and inspector becomes a drawer. Local SVG globe/map is preferred to network-dependent tiles and a heavy 3D stack.
 
 ## Ownership / tasks
+
 - Integrator (primary checkout): scaffolding; shell; state/navigation and graph tests; region/data-center/cluster/GPU SVGs; documentation; e2e and QA.
-- Geography agent (isolated worktree): src/features/world/**; src/data/geography/**; tests/world*; scoped styles.
+- Geography agent (isolated worktree): src/features/world/**; src/data/geography/**; tests/world\*; scoped styles.
 - Lab agent (isolated worktree): src/features/lab/**; src/features/impact/**; src/lib/math.ts and impact.ts; tests/math* and impact*.
-- Journey agent (isolated worktree): src/features/journey/**; src/features/reference/**; src/lib/journey.ts; tests/journey*.
+- Journey agent (isolated worktree): src/features/journey/**; src/features/reference/**; src/lib/journey.ts; tests/journey\*.
 
 ## Validation plan
+
 Unit tests first for numerical functions and state transitions. Verify typed graph referential integrity and valid navigation. Run all unit tests, strict TS, ESLint and Next production build. Browser tests: world selection/zoom/filter, breadcrumbs, journey playback, mathematical inputs, impact updates, technical toggle, all modes, 4 viewport sizes. Capture actual screenshots for README.
 
 ## Risks / decisions
+
 Bundled Natural Earth geography avoids map token or tile failure; approximate city-region points explicitly do not identify facilities. Use published documentation links when verified; otherwise label illustrative and record unknowns. Only text journey is required initially; richer workloads and evaluation lab remain roadmap.
 
 ## Status
-Scaffold established. Feature implementation next. No existing user changes in this new repository.
+
+Implementation and integration complete; see final state below. This was a new repository with no pre-existing user changes.
+
+## Final state — December 3, 2026
+
+All three worker branches were integrated into main; the integrator completed the shared shell, physical diagrams, scheduling, navigation/context, documentation, screenshots and QA. No worker owns outstanding changes. PROGRESS.md is the current feature/limitation ledger; docs/engineering-decisions.md records rationale.
+
+Verified: 35 unit tests, 5 Playwright scenarios (including offline/external-network-blocked operation and 4 viewport sizes), strict TypeScript, ESLint, formatting, production build, whitespace checks and npm audit (0 vulnerabilities). The same 5 browser scenarios also pass against the production server on localhost:3005. Actual screenshots are in docs/screenshots. No remote publication or deployment performed.
+
+Scope remains a reliable P0 educational experience with selected functional P1 reference exhibits. Expanded datasets, additional workload architectures, production tokenizer, full evaluation lab and advanced environmental/lifecycle modeling are explicitly deferred. No blockers prevent local use.
