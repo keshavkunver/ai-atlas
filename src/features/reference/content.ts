@@ -48,7 +48,8 @@ export const supplyNodes = [
     name: "Model services",
     detail:
       "Developers train or adapt models; infrastructure providers host computation. These roles may overlap.",
-    depends: "Accelerators, networking and facilities",
+    depends:
+      "Compute hardware, networking and facilities; accelerators are common, not required",
     level: 6 as Level,
   },
   {
@@ -62,7 +63,8 @@ export const supplyNodes = [
     name: "Accelerator servers",
     detail:
       "Server manufacturers integrate chips, memory, circuit boards and interconnects.",
-    depends: "Packaged accelerators and high-bandwidth memory",
+    depends:
+      "Packaged accelerators, host processors, memory and interconnects; HBM depends on accelerator design",
     level: 4 as Level,
   },
   {

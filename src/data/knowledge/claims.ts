@@ -67,16 +67,18 @@ export const geographicEvidence: Record<
   },
   "tsmc-hsinchu": {
     sourceId: "tsmc-fabs",
-    locator: "TSMC Fabs — Fab 12, Hsinchu Science Park",
+    locator:
+      "TSMC Fabs — Corporate Headquarters & Fab 12A and Fab 12B, Hsinchu Science Park",
   },
   "tsmc-tainan": {
     sourceId: "tsmc-fabs",
-    locator: "TSMC Fabs — Fab 14 and Fab 18, Tainan Science Park",
+    locator:
+      "TSMC Fabs — Fab 14A/14B and Fab 18A/18B, Southern Taiwan Science Park, Tainan",
   },
   "asml-veldhoven": {
     sourceId: "asml-veldhoven",
     locator:
-      "Veldhoven site description — headquarters, research/development and manufacturing",
+      "Veldhoven at a glance — global headquarters, R&D and manufacturing site",
   },
 };
 export const claims: Claim[] = Object.entries(geographicEvidence).flatMap(
