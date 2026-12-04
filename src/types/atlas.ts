@@ -1,3 +1,4 @@
+import type { Claim } from "./knowledge";
 export type Level = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 export type Mode =
   | "world"
@@ -35,6 +36,7 @@ export interface Inspection {
   classification: Classification;
   metrics?: { label: string; value: string }[];
   sources: Source[];
+  claims?: Claim[];
   nextLevel?: Level;
   related?: { label: string; level: Level }[];
 }

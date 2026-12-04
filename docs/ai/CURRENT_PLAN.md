@@ -50,3 +50,7 @@ Audit complete: docs/qa/2026-12-03-production-readiness.md records four confirme
 Current user request: assess factual verification and integration of short explanations for companies and technical terms. Primary agent owns claim/source audit and an implementation proposal; no application changes or deployment are implied by this assessment. Reviewing the 14 map entries against official AWS/Google/TSMC/ASML listings, separating illustrative coordinates and scenarios from factual presence claims, and designing a shared term registry that reuses the glossary and inspector. Prior QA findings remain open.
 
 Assessment complete: docs/proposals/2026-12-03-data-verification-and-term-explanations.md records primary-source support for the 14 geographic associations, factual-scope limits, a claim-level verification model and an accessible term-explanation proposal. Code is unchanged. Next implementation should address the open QA navigation/focus issues before introducing popovers, then add shared claim/term registries and targeted tests. No new external runtime service is proposed.
+
+## Active implementation — evidence and contextual explanations
+
+User approved the proposal. Implementation contract/ownership: docs/superpowers/plans/2026-12-03-knowledge-layer.md. Root integrates in primary checkout; isolated workers own knowledge data, explanation components and navigation respectively. Preserve existing modules and simulator assumptions. No external publication authorized. Validation and closure will be recorded here and in PROGRESS.md.
