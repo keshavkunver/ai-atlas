@@ -9,6 +9,7 @@ import {
   stages,
 } from "@/lib/journey";
 import "./journey.css";
+import { sourcesForModelSubject } from "@/data/reviews/model";
 import { TermText } from "@/components/knowledge/TermText";
 export default function PromptJourney({
   technical,
@@ -50,7 +51,7 @@ export default function PromptJourney({
   const inspect = (index: number) => {
     const item = stages[index];
     onInspect({
-      id: `journey-${index}`,
+      id: `journey-stage-${index}`,
       title: item.name,
       subtitle: `Stage ${index + 1} · ${item.layer}`,
       description: item.description,
@@ -58,6 +59,7 @@ export default function PromptJourney({
       why: "This stage connects the visible response to the infrastructure and computation behind it. The sequence is representative and varies by implementation.",
       classification: "Illustrative example",
       sources: [
+        ...sourcesForModelSubject(`journey-stage-${index}`),
         {
           name: "AI Atlas educational sequence",
           classification: "Illustrative example",
@@ -89,8 +91,7 @@ export default function PromptJourney({
           <div className="eyebrow">A REQUEST, REVEALED</div>
           <h1>Follow a prompt</h1>
           <p className="muted">
-            From a few words to billions of operations. One representative
-            journey.
+            From your words to a generated response. One representative journey.
           </p>
         </div>
         <span className="pill">LOCAL SIMULATION</span>

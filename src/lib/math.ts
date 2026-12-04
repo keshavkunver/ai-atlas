@@ -109,6 +109,9 @@ export function cosineSimilarity(a: number[], b: number[]): number {
   );
   return Math.max(-1, Math.min(1, similarity));
 }
+/** Packed dense full-attention K/V payload for one sequence, excluding metadata,
+ * allocator overhead, quantization residuals and all other model memory.
+ * heads counts KV heads (which need not equal query heads). */
 export function kvCacheBytes(
   layers: number,
   tokens: number,

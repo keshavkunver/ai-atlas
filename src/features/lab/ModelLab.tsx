@@ -10,24 +10,25 @@ import {
   samplingDistribution,
 } from "@/lib/math";
 import "./lab.css";
+import { sourcesForModelSubject } from "@/data/reviews/model";
 import { TermGuide } from "@/components/knowledge/TermGuide";
 import { TermText } from "@/components/knowledge/TermText";
-const stages = [
+export const modelStages = [
   [
     "Tokenization",
     "Split text into discrete vocabulary pieces. This exhibit splits words and punctuation for illustration; it is not a production tokenizer.",
   ],
   [
     "Embeddings",
-    "Look up learned vectors, then add positional information. These vectors below are hand-chosen examples, not learned model weights.",
+    "Look up learned token vectors. Position information may be added to embeddings or applied within attention, as with rotary encodings. The vectors below are hand-chosen examples.",
   ],
   [
     "Attention",
-    "Query–key dot products determine which earlier positions contribute their value vectors.",
+    "Scaled query–key dot products pass through a causal mask and softmax to weight value vectors from the current and earlier positions.",
   ],
   [
     "Feed-forward",
-    "A position-wise neural network transforms each token representation; residual paths preserve earlier information and normalization controls scale.",
+    "A position-wise neural network transforms each token representation. Residual connections add a sublayer input to its output; normalization placement and design vary.",
   ],
   [
     "Logits",
@@ -38,6 +39,25 @@ const stages = [
     "Temperature and candidate filters form a distribution, then a token is sampled. Append it and repeat autoregressively.",
   ],
 ];
+export const labExplanations = {
+  context:
+    "This simplified budget assumes input plus generated output share one context limit; model and API limits vary. The splitter above cannot estimate a real model’s token count.",
+  cacheConfiguration:
+    "Toy dense, full-attention cache: 24 layers, 8 KV heads, 64 dimensions; batch 1. Packed K/V payload only; excludes allocator, quantization metadata and higher-precision residuals.",
+  cacheFormula: "2 × layers × tokens × KV heads × head dimension × bytes",
+  cacheLimitations:
+    "Cached keys and values avoid recomputing past projections. Lower precision reduces this payload; quality and runtime support vary. Sliding-window caches may stop growing. Weights and activations require additional memory.",
+  matrix: "Edit each 2 × 2 matrix. Each result is a row–column dot product.",
+  embedding:
+    "Hand-chosen 3D vectors. Illustrative geometry, not a learned embedding.",
+  cosineFormula: "cos(θ) = (a · b) / (‖a‖ ‖b‖)",
+  attention:
+    "Calculated from two-dimensional vectors. Keys: [1,0], [.7,.7], [0,1]. Select any cell to inspect its query row. Future positions are masked.",
+  attentionFormula: "softmax(QKᵀ / √dₖ + causal mask) V",
+  sampling:
+    "Stable softmax → top-k → renormalize → smallest nucleus reaching top-p → renormalize. A deterministic pseudo-random generator selects the toy sample; this is not a model response.",
+  codePointUnit: "Unicode code points",
+};
 const toyVectors = [
   [1, 0.1, 0.2],
   [0.9, 0.2, 0.1],
@@ -99,15 +119,15 @@ export default function ModelLab({
   function inspect(i: number) {
     setSelected(i);
     onInspect({
-      id: `transformer-${i}`,
-      title: stages[i][0],
+      id: `model-stage-${i}`,
+      title: modelStages[i][0],
       subtitle: "Illustrative decoder-only transformer",
-      description: stages[i][1],
+      description: modelStages[i][1],
       technical:
-        "One conceptual decoder block; actual architectures vary in normalization, position encodings, attention and feed-forward design.",
-      why: "Each stage converts context into a distribution over the next token.",
+        "A conceptual causal-decoder pipeline: attention and feed-forward blocks repeat across layers and during decoding. Normalization, positions and block design vary.",
+      why: "Together, these stages turn context into next-token scores and a decoding choice.",
       classification: "Illustrative example",
-      sources: [],
+      sources: sourcesForModelSubject(`model-stage-${i}`),
       related: [{ label: "Mathematical operations", level: 7 }],
     });
   }
@@ -169,8 +189,8 @@ export default function ModelLab({
             />
             <p className="muted">
               Illustrative word / punctuation splitter ·{" "}
-              {Array.from(text).length} Unicode characters · {pieces.length}{" "}
-              pieces · no production token IDs
+              {Array.from(text).length} {labExplanations.codePointUnit} ·{" "}
+              {pieces.length} pieces · no production token IDs
             </p>
             <div className="token-strip">
               {pieces.map((piece, i) => (
@@ -179,7 +199,7 @@ export default function ModelLab({
             </div>
           </div>
           <div className="transformer-pipeline">
-            {stages.map(([name], i) => (
+            {modelStages.map(([name], i) => (
               <button
                 key={name}
                 className={selected === i ? "selected" : ""}
@@ -201,10 +221,10 @@ export default function ModelLab({
           </div>
           <div className="lab-panel stage-description">
             <p className="eyebrow">SELECTED STAGE / {selected + 1}</p>
-            <h2>{stages[selected][0]}</h2>
+            <h2>{modelStages[selected][0]}</h2>
             <p>
               <TermText
-                text={stages[selected][1]}
+                text={modelStages[selected][1]}
                 technical={technical}
                 onInspect={onInspect}
                 onNavigate={onNavigate}
@@ -259,15 +279,12 @@ export default function ModelLab({
                 {output > context
                   ? "Output reservation exceeds capacity."
                   : "Prompt, system instructions, history and retrieved text share this space."}{" "}
-                The splitter above cannot estimate a real model’s token count.
+                {labExplanations.context}
               </p>
             </div>
             <div className="lab-panel">
               <h2>KV cache & precision</h2>
-              <p className="muted">
-                Toy configuration: 24 layers, 8 KV heads, 64 dimensions; batch
-                1, no allocator overhead.
-              </p>
+              <p className="muted">{labExplanations.cacheConfiguration}</p>
               <label>
                 Cache precision
                 <select
@@ -284,16 +301,10 @@ export default function ModelLab({
                   kvCacheBytes(24, context, 8, 64, bits / 8) /
                   1024 ** 2
                 ).toFixed(1)}{" "}
-                MiB at full context
+                MiB of toy K/V payload at full context
               </strong>
-              <p className="formula">
-                2 × layers × tokens × KV heads × head dimension × bytes
-              </p>
-              <p className="muted">
-                Cached keys and values avoid recomputing past projections. Lower
-                precision reduces storage; quality and runtime support vary.
-                Weights and activations are additional memory.
-              </p>
+              <p className="formula">{labExplanations.cacheFormula}</p>
+              <p className="muted">{labExplanations.cacheLimitations}</p>
             </div>
           </div>
         </>
@@ -302,9 +313,7 @@ export default function ModelLab({
           <div className="lab-two">
             <div className="lab-panel">
               <h2>01 / Matrix multiplication</h2>
-              <p className="muted">
-                Edit each 2 × 2 matrix. Each result is a row–column dot product.
-              </p>
+              <p className="muted">{labExplanations.matrix}</p>
               <div className="matrix-operation">
                 {[a, b].map((values, m) => (
                   <div className="matrix" key={m}>
@@ -346,10 +355,7 @@ export default function ModelLab({
             </div>
             <div className="lab-panel">
               <h2>02 / Embedding similarity</h2>
-              <p className="muted">
-                Hand-chosen 3D vectors. Illustrative geometry, not a learned
-                embedding.
-              </p>
+              <p className="muted">{labExplanations.embedding}</p>
               {[
                 "cat [1, .1, .2]",
                 "kitten [.9, .2, .1]",
@@ -367,17 +373,13 @@ export default function ModelLab({
                   )}
                 </div>
               ))}
-              <p className="formula">cos(θ) = (a · b) / (‖a‖ ‖b‖)</p>
+              <p className="formula">{labExplanations.cosineFormula}</p>
             </div>
           </div>
           <div className="lab-two">
             <div className="lab-panel">
               <h2>03 / Causal attention</h2>
-              <p className="muted">
-                Calculated from two-dimensional vectors. Keys: [1,0], [.7,.7],
-                [0,1]. Select any cell to inspect its query row. Future
-                positions are masked.
-              </p>
+              <p className="muted">{labExplanations.attention}</p>
               <label className="range-field">
                 Query 3, first component <output>{queryX.toFixed(1)}</output>
                 <input
@@ -421,7 +423,7 @@ export default function ModelLab({
                   </div>
                 ))}
               </div>
-              <p className="formula">softmax(QKᵀ / √dₖ + causal mask) V</p>
+              <p className="formula">{labExplanations.attentionFormula}</p>
               <p className="muted">
                 Rows sum to 1. V = [[1,0],[.5,.5],[0,1]]. Selected query{" "}
                 {queryIndex + 1}: Q = [{queries[queryIndex].join(", ")}].
@@ -534,11 +536,7 @@ export default function ModelLab({
                   <strong>{["light", "life", "code", "rain"][draw]}</strong>
                 </p>
               )}
-              <p className="muted">
-                Stable softmax → top-k → renormalize → smallest nucleus reaching
-                top-p → renormalize. A deterministic pseudo-random generator
-                selects the toy sample; this is not a model response.
-              </p>
+              <p className="muted">{labExplanations.sampling}</p>
             </div>
           </div>
         </>

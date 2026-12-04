@@ -8,7 +8,17 @@ import {
   trainingSteps,
 } from "./content";
 import "../journey/journey.css";
+import { sourcesForModelSubject } from "@/data/reviews/model";
 import { getTerm, termToInspection } from "@/data/knowledge";
+export const referenceExplanations = {
+  training:
+    "Backpropagation computes gradients; the optimizer uses them to update trainable weights. Saved activations, gradients and optimizer state can add memory requirements.",
+  inference:
+    "Ordinary inference uses forward computation with fixed weights. A dense full-attention KV payload scales with cached length and batch size; windowed and preallocated caches behave differently.",
+  comparison:
+    "Training emphasizes throughput over many examples and often stores gradients and optimizer state. Inference balances latency, throughput, model memory and KV-cache capacity. Neither has a universal per-request energy or water figure.",
+  illustrativeWeights: "Three illustrative values, not a real model.",
+};
 export default function ReferenceExplorer({
   view,
   technical,
@@ -38,6 +48,11 @@ export default function ReferenceExplorer({
       why: "Understanding this relationship connects physical infrastructure to model behavior.",
       classification: "Illustrative example",
       sources: [
+        ...(view === "training"
+          ? sourcesForModelSubject(`training-step-${step}`).concat(
+              sourcesForModelSubject(`inference-step-${step}`),
+            )
+          : []),
         {
           name: "AI Atlas conceptual explanation",
           classification: "Illustrative example",
@@ -133,7 +148,7 @@ export default function ReferenceExplorer({
                       : "unchanged throughout generation.")}
               </p>
               <p className="journey-note">
-                Three illustrative values, not a real model.
+                {referenceExplanations.illustrativeWeights}
               </p>
               <button
                 className="secondary-button"
@@ -142,8 +157,8 @@ export default function ReferenceExplorer({
                     `${track.title}: ${track.steps[step][0]}`,
                     track.steps[step][1],
                     track.training
-                      ? "Training gradients change weights; forward and backward activations plus optimizer state add memory requirements."
-                      : "Inference uses forward computation; KV-cache memory grows with sequence length and batch size.",
+                      ? referenceExplanations.training
+                      : referenceExplanations.inference,
                     6,
                   )
                 }
@@ -160,14 +175,7 @@ export default function ReferenceExplorer({
           <p>
             {trainingSteps[step][1]} {inferenceSteps[step][1]}
           </p>
-          {technical && (
-            <p>
-              Training emphasizes throughput over many examples and often stores
-              gradients and optimizer state. Inference balances latency,
-              throughput, model memory and KV-cache capacity. Neither has a
-              universal per-request energy or water figure.
-            </p>
-          )}
+          {technical && <p>{referenceExplanations.comparison}</p>}
           <button className="secondary-button" onClick={() => onNavigate(6)}>
             Explore transformer ↗
           </button>
