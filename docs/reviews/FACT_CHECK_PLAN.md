@@ -20,3 +20,7 @@ Workers use isolated codex/\* worktrees, independently install dependencies, com
 ## Validation
 
 Write meaningful regression tests for correctness changes. Root verifies no review coverage is counted for mismatched live text, all cited source IDs/locators exist, factual verdicts have evidence, and unresolved/illustrative/assumption records remain distinguishable. Coverage means an editorial review, not independent certification. Sweep old claims repo-wide after corrections, excluding historical docs, and assess metadata/image copies if affected. Run unit/data checks, typecheck, lint, formatting, build and production browser suite; report tested scope and remaining source/manual-review limitations.
+
+## Completion
+
+Completed December 4, 2026. All three worker commits integrated; 425 static field snapshots across four domains. Evidence inspection dates remain December 3. See ../qa/2026-12-04-factual-review.md for final checks and remaining limitations. Domain source scope and unresolved records remain authoritative; this is not blanket certification.

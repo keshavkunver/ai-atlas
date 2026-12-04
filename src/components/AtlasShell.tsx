@@ -1,4 +1,5 @@
 "use client";
+import { EditorialEvidence } from "./knowledge/EditorialEvidence";
 import dynamic from "next/dynamic";
 import { Component, useEffect, useRef, useState, type ReactNode } from "react";
 import {
@@ -176,6 +177,15 @@ function Inspector({ item }: { item: Inspection }) {
             onNavigate={s.dive}
           />
         </p>
+        <EditorialEvidence
+          subjectId={item.id}
+          fields={{
+            [item.id.startsWith("term-") ? "definition" : "description"]:
+              item.description,
+            technical: item.technical,
+            why: item.why,
+          }}
+        />
         {item.claims && <ClaimEvidence claims={item.claims} />}
         {item.metrics && (
           <dl className="inspector-metrics">

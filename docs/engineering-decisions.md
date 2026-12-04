@@ -61,3 +61,7 @@
 **Why:** Interactive source/navigation controls need reliable focus and touch behavior. Native modality constrains focus and lets explanations fit narrow screens. A single history model avoids the previous disagreement between browser Back and the app's own Back button.
 
 **Trade-off:** An explanation temporarily covers part of the visualization. Short first-layer definitions and optional deeper detail keep this bounded. Real screen-reader and cross-browser validation remains part of release readiness.
+
+## Frozen editorial review snapshots (December 3, 2026)
+
+A reference URL and a review date cannot establish that every sentence in an exhibit was reviewed. Domain ledgers therefore store literal reviewed wording independently of live content, with one verdict and scoped evidence locators per field. Exact current-text matching controls visible editorial reviews; tests fail when reviewed fields drift. Assumptions, illustrative diagrams and unresolved records remain distinct from supported factual assertions. This avoids automatically certifying later copy changes and keeps review history portable between Codex and Claude Code. Primary source records are centralized for link/metadata validation, while domain modules own their reviewed snapshots. No external verification service or bundled copyrighted source archive is introduced.

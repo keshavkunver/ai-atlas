@@ -72,7 +72,10 @@ test("shared glossary and global search include NVIDIA with sourced explanation"
   await page
     .getByRole("textbox", { name: "Search the ecosystem" })
     .fill("NVIDIA");
-  await page.locator(".search-results button").first().click();
+  await page
+    .locator(".search-results")
+    .getByRole("button", { name: /^NVIDIA/ })
+    .click();
   await expect(
     page
       .getByRole("complementary")
@@ -83,8 +86,11 @@ test("shared glossary and global search include NVIDIA with sourced explanation"
     .getByRole("button", { name: "Glossary", exact: true })
     .click();
   await page.getByRole("textbox", { name: "Search glossary" }).fill("NVIDIA");
-  await expect(page.locator(".glossary-term")).toHaveCount(1);
-  await expect(page.locator(".glossary-term")).toContainText("Company");
+  const company = page.locator(".glossary-term").filter({
+    has: page.getByRole("heading", { name: "NVIDIA", exact: true }),
+  });
+  await expect(company).toHaveCount(1);
+  await expect(company).toContainText("Company");
 });
 test("small positive resource results never display literal zero", async ({
   page,
@@ -154,4 +160,21 @@ test("definition cards fit four viewports and close with their button or backdro
     await expect(dialog).not.toBeVisible();
     await expect(trigger).toBeFocused();
   }
+});
+test("term review exposes scoped verdicts and primary evidence", async ({
+  page,
+}) => {
+  await page.goto("/#impact/1");
+  await page
+    .getByRole("button", { name: "Explain PUE", exact: true })
+    .first()
+    .click();
+  const dialog = page.getByRole("dialog", { name: "PUE" });
+  await dialog.getByText(/Editorial review ·/).click();
+  await expect(dialog.getByText(/Agent-assisted source review/)).toBeVisible();
+  await expect(dialog.getByText(/definition: Supported/)).toBeVisible();
+  await expect(dialog.locator("details a").first()).toHaveAttribute(
+    "href",
+    /^https:/,
+  );
 });

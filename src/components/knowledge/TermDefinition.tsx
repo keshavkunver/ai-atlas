@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { getTerm, termToInspection } from "@/data/knowledge";
 import { LEVEL_LABELS, type FeatureProps } from "@/types/atlas";
+import { EditorialEvidence } from "./EditorialEvidence";
 import styles from "./knowledge.module.css";
 
 export interface TermDefinitionProps extends Partial<FeatureProps> {
@@ -132,6 +133,15 @@ export function TermDefinition({
                   {term.misconception}
                 </p>
               )}
+              <EditorialEvidence
+                subjectId={`term-${term.id}`}
+                fields={{
+                  definition: term.definition,
+                  technical: term.technical,
+                  why: term.why,
+                  misconception: term.misconception,
+                }}
+              />
               {term.sources.length > 0 && (
                 <ul className={styles.sources} aria-label="Definition sources">
                   {term.sources.map((source, index) => (

@@ -67,3 +67,15 @@ Independent exploratory QA and automated accessibility testing found open launch
 - Verified 59 unit tests, 12 data-validation checks, 16 browser scenarios against production, TypeScript, lint, formatting and build. Targeted automated accessibility checks show no violations in checked states; manual/cross-browser release checks remain.
 - Verification evidence and remaining limits: [knowledge verification](docs/qa/2026-12-03-knowledge-verification.md).
 - Root integrated all three isolated workers; no outstanding worker implementation remains. Public deployment is still unauthorized.
+
+## Factual research and corrections — December 3, 2026
+
+Three isolated subagents researched terminology, infrastructure and model behavior; root reviewed environmental accounting and integrated the evidence ledger. Updated educational prose where evidence required correction or qualification. Preset numbers, coordinates, journey timing and relationship diagrams remain illustrative; operational location values remain unknown.
+
+Static field-level snapshots in `src/data/reviews/` record exact reviewed wording, primary-source locators, dates, reviewer and scope. The inspector and term explanations show matching editorial verdicts. Changed wording cannot inherit a verdict. `data:check` now includes factual-review regressions. These are agent-assisted editorial reviews, not independent certification.
+
+Detailed domain coverage and unresolved claims: [review plan](docs/reviews/FACT_CHECK_PLAN.md), [terms](docs/reviews/terms.md), [infrastructure](docs/reviews/infrastructure.md), [environment](docs/reviews/environment.md), and [model](docs/reviews/model.md). Earlier notes about preserving original definitions describe the preceding implementation; this review intentionally corrects those definitions where necessary.
+
+Final validation is recorded in docs/qa/2026-12-04-factual-review.md. Public launch gates from the production assessment remain open; no external deployment was performed.
+
+Final integration verified December 4: 425 frozen field snapshots; 79 unit tests and 17 production browser scenarios passed, alongside TypeScript, ESLint, formatting, build and whitespace checks. All three factual worker commits are integrated; no outstanding worker implementation. The opt-in network link sweep was not rerun across the expanded registry.

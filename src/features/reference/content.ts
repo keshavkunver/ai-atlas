@@ -25,11 +25,14 @@ export const trainingSteps = [
 export const inferenceSteps = [
   ["Accept request", "Prepare context and validate the user request."],
   ["Tokenize", "Convert text to vocabulary indices."],
-  ["Prefill", "Process the context and build a KV cache."],
+  [
+    "Prefill",
+    "Process the context; caching implementations store per-layer keys and values for decoding.",
+  ],
   ["Decode", "Predict and select the next token using the trained weights."],
   [
     "Repeat decoding",
-    "Append the selected token and continue. Weights remain fixed.",
+    "Append the selected token and continue. Ordinary generation keeps weights fixed.",
   ],
   [
     "Stream response",

@@ -63,6 +63,8 @@ Validation: 59 unit tests passed (one opt-in link test skipped by default and ex
 
 The approved plan tasks are complete. Prior assessment/QA notes above are historical; this section and PROGRESS.md describe current status. Remaining launch work is hosted policy/metadata/operations, remote CI execution and cross-browser/real-device/screen-reader acceptance. Public deployment is still unauthorized. Production preview runs on port 3005.
 
-## Active factual review and corrections
+## Factual review complete — December 4, 2026
 
-User authorized subagent research and necessary updates. Current ownership/contracts: docs/reviews/FACT_CHECK_PLAN.md. Three isolated workers review terms/company roles, geography/physical/supply infrastructure, and model/journey/training/math; root reviews environmental accounting and integrates a static, field-level evidence ledger with current-text checks. No external deployment authorized. Prior source presence checks are not blanket certification of educational content.
+User-authorized research and corrections are complete. All three isolated worker commits are integrated (b3523d1,49d4a41,9c43ef6). Root completed environmental boundaries, centralized sources, frozen review aggregation, exact-text review disclosures and regression checks. The 425 field snapshots retain explicit illustrative/assumption/unresolved verdicts; 14 unknown operational records and 2 insufficiently supported supply fields remain unresolved. No numerical algorithm or preset factors changed. Evidence dates remain December 3, when sources were inspected.
+
+Validation: 79 unit tests passed (one opt-in network test skipped), 17 production browser scenarios, TypeScript, ESLint, formatting, optimized build and whitespace checks. Details: docs/qa/2026-12-04-factual-review.md; domain scope/evidence: docs/reviews/FACT_CHECK_PLAN.md. The expanded source registry has not had a fresh bulk link sweep. Prior active sections are historical; no worker has outstanding implementation work. Public deployment remains unauthorized. Remaining launch gates are hosted policy/metadata/operations, remote CI and manual cross-browser/device/screen-reader acceptance.

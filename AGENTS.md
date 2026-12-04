@@ -16,7 +16,7 @@ Use descriptive names, typed public interfaces, functional React components, sem
 
 ## Development
 
-Node 22.12+ (or 24 LTS); npm install; npm run dev (port 3005). Do not change pinned ports. npm test, npm run typecheck, npm run lint, npm run build; npm run test:e2e for browser flows. Run npm run data:check when editing content/evidence; npm run data:links is an explicit network check that reports blocked sources separately. Never advance a review date automatically or infer factual support from HTTP availability. Tests must cover formulas, invalid inputs, graph relationships and navigation. Never share node_modules between worktrees.
+Node 22.12+ (or 24 LTS); npm install; npm run dev (port 3005). Do not change pinned ports. npm test, npm run typecheck, npm run lint, npm run build; npm run test:e2e for browser flows. Run npm run data:check when editing content/evidence; npm run data:links is an explicit network check that reports blocked sources separately. Editorial field reviews live in src/data/reviews/: preserve literal reviewedText snapshots, evidence locators and explicit verdicts. Re-research changed assertions rather than regenerating snapshots from live content. Never advance a review date automatically or infer factual support from HTTP availability. Tests must cover formulas, invalid inputs, graph relationships and navigation. Never share node_modules between worktrees.
 
 ## Collaboration
 

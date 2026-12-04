@@ -1,3 +1,7 @@
+import { modelReviewSources } from "../reviews/model";
+import { termReviewSources } from "../reviews/terms";
+import { infrastructureReviewSources } from "../reviews/infrastructure";
+import { environmentReviewSources } from "../reviews/environment";
 import type { Source } from "@/types/atlas";
 const reference = (
   name: string,
@@ -16,6 +20,10 @@ const reference = (
     "No operational measurements, equipment availability, exact facility coordinates or request routes inferred. Educational summaries omit implementation-specific detail.",
 });
 export const sources: Record<string, Source> = {
+  ...modelReviewSources,
+  ...termReviewSources,
+  ...infrastructureReviewSources,
+  ...environmentReviewSources,
   "aws-regions": reference(
     "AWS Regions documentation",
     "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",

@@ -16,12 +16,12 @@ Let U = active users, R = requests/user/day, D = selected operating days, E = as
 | Average electrical load                      | facility kWh / (24 × D) kW                |
 | Direct cooling consumption                   | IT kWh × W liters                         |
 | Electricity-related water consumption        | facility kWh × G liters                   |
-| Operational carbon                           | facility kWh × C / 1,000 kg CO₂e          |
+| Electricity-related emissions                           | facility kWh × C / 1,000 kg CO₂e          |
 | Token volume                                 | requests × (input tokens + output tokens) |
 
 PUE must be at least one. Demand/intensity inputs must be nonnegative, finite and within UI limits. Period is positive. Arithmetic overflow is rejected. A change in token count changes reported token volume; it does not secretly change the independent energy/request assumption. Facility overhead is applied once.
 
-The user-selected sensitivity percentage scales the energy assumption; it is not a confidence interval, probability distribution or sourced error bound. Direct water refers to operational **consumption**, not withdrawal; electricity-related water is a separate upstream term. Dry cooling can reduce direct water, but a preset does not capture every cooling/energy trade-off. Renewable sourcing, marginal grid response and climate/seasonality require additional evidence. Embodied chip, construction and manufacturing impacts are excluded.
+The user-selected sensitivity percentage scales the energy assumption; it is not a confidence interval, probability distribution or sourced error bound. Direct water uses an assumed cooling **consumption** factor, not an automatically interchangeable published WUE; electricity-related water is a separate upstream term. Dry cooling can reduce direct water, but a preset does not capture every cooling/energy trade-off. Renewable sourcing, marginal grid response and climate/seasonality require additional evidence. Embodied chip, construction and manufacturing impacts are excluded.
 
 ## Model laboratory
 

@@ -5,19 +5,9 @@ import { calculateImpact, type ImpactInputs } from "@/lib/impact";
 import "./impact.css";
 import { TermDefinition } from "@/components/knowledge/TermDefinition";
 import { formatQuantity } from "@/lib/format";
-const initial: ImpactInputs = {
-  users: 1000,
-  requests: 10,
-  inputTokens: 500,
-  outputTokens: 250,
-  energyWh: 0.5,
-  energyBoundary: "it",
-  pue: 1.2,
-  wue: 0.5,
-  carbon: 300,
-  gridWater: 1,
-  period: 1,
-};
+import { environmentContent, impactPresets } from "@/data/environment";
+import { environmentReviewSources } from "@/data/reviews/environment";
+const initial: ImpactInputs = impactPresets.small;
 const fields: [
   keyof Omit<ImpactInputs, "energyBoundary">,
   string,
@@ -64,20 +54,18 @@ export default function ImpactSimulator({
         ? "IT kWh × PUE"
         : "requests × Wh/request ÷ 1,000 (PUE already included)",
     ],
-    ["Direct water", "IT kWh × direct WUE (L / IT kWh)"],
+    ["Direct water", environmentContent.directWaterFormula],
     ["Indirect water", "facility kWh × electricity water intensity (L / kWh)"],
-    ["Operational carbon", "facility kWh × grid g CO₂e/kWh ÷ 1,000"],
+    ["Electricity-related carbon", "facility kWh × grid g CO₂e/kWh ÷ 1,000"],
   ];
   function inspect() {
     onInspect({
-      id: "impact-methodology",
+      id: "environment",
       title: "Resource accounting boundary",
       subtitle: "User-configured scenario, not a measurement",
-      description:
-        "Energy per request is an explicit assumption for the chosen workload. Actual energy depends on model, hardware, batching, utilization, token lengths and system boundaries.",
-      technical:
-        "Facility energy = IT energy × PUE. Direct water uses IT energy; indirect electricity water and grid emissions use facility energy. Facility-bounded input is divided by PUE to recover IT energy. Tokens are reported separately and do not rescale the per-request energy assumption.",
-      why: "A consistent boundary prevents multiplying overhead twice or treating an illustrative request factor as universal.",
+      description: environmentContent.description,
+      technical: environmentContent.technical,
+      why: environmentContent.why,
       classification: "User-configured simulation",
       metrics: [
         {
@@ -86,7 +74,7 @@ export default function ImpactSimulator({
         },
         { label: "Period", value: `${inputs.period} days` },
       ],
-      sources: [],
+      sources: Object.values(environmentReviewSources),
     });
   }
   return (
@@ -113,24 +101,13 @@ export default function ImpactSimulator({
           </button>
           <button
             className="secondary-button"
-            onClick={() =>
-              setInputs({
-                ...initial,
-                users: 100000,
-                requests: 20,
-                inputTokens: 2000,
-                outputTokens: 500,
-                energyWh: 2,
-              })
-            }
+            onClick={() => setInputs(impactPresets.high)}
           >
             High-demand scenario
           </button>
           <button
             className="secondary-button"
-            onClick={() =>
-              setInputs({ ...initial, wue: 0, carbon: 50, gridWater: 0.2 })
-            }
+            onClick={() => setInputs(impactPresets.low)}
           >
             Low-intensity scenario
           </button>
@@ -147,11 +124,7 @@ export default function ImpactSimulator({
           </select>
         </label>
       </div>
-      <p className="impact-notice">
-        All preset values are illustrative assumptions, not provider estimates.
-        The per-request energy factor must match your token lengths and
-        workload; changing token counts alone changes token totals only.
-      </p>
+      <p className="impact-notice">{environmentContent.presetNotice}</p>
       <div className="impact-layout">
         <div className="impact-controls">
           <h2>Configure assumptions</h2>
@@ -205,7 +178,7 @@ export default function ImpactSimulator({
               ["Requests", r.requests, ""],
               ["Processed tokens", r.tokens, "tokens"],
               ["Facility electricity", r.facilityKwh, "kWh"],
-              ["Operational emissions", r.carbonKg, "kg CO₂e"],
+              [environmentContent.emissionsLabel, r.carbonKg, "kg CO₂e"],
               ["Direct cooling water", r.directWaterLiters, "L"],
               ["Electricity-related water", r.indirectWaterLiters, "L"],
             ].map(([label, value, unit]) => (
@@ -220,7 +193,7 @@ export default function ImpactSimulator({
           <div className="impact-flow">
             <p className="eyebrow">ENERGY BOUNDARY / {inputs.period} DAYS</p>
             <div className="flow-source">
-              <span>Grid electricity</span>
+              <span>{environmentContent.facilityLabel}</span>
               <strong>{fmt(r.facilityKwh)} kWh</strong>
             </div>
             <div className="flow-split">
@@ -236,9 +209,8 @@ export default function ImpactSimulator({
               </div>
             </div>
             <p className="muted">
-              PUE = facility energy / IT energy. Direct water uses IT kWh;
-              electricity-related water uses facility kWh. Water figures
-              represent assumed consumption intensities, not withdrawal.
+              {environmentContent.accountingNote}{" "}
+              {environmentContent.waterBoundaryNote}
             </p>
           </div>
           <div className="impact-sensitivity">
@@ -258,12 +230,7 @@ export default function ImpactSimulator({
               <i />
               <span>{fmt(r.facilityKwh * (1 + uncertainty / 100))} kWh</span>
             </div>
-            <p className="muted">
-              Scenario range, not a confidence interval. Varies only energy per
-              request; all other assumptions remain fixed. Water and emissions
-              scale proportionally. Geographic, seasonal, marginal-grid and
-              workload uncertainty are not modeled.
-            </p>
+            <p className="muted">{environmentContent.sensitivityNote}</p>
           </div>
           <details className="impact-formulas" open>
             <summary>Inspect the formulas</summary>
@@ -278,11 +245,7 @@ export default function ImpactSimulator({
             </button>
           </details>
           <p className="muted impact-limits">
-            Operational scope only. Excludes embodied hardware emissions,
-            construction, network/device energy and training allocation. Average
-            input factors cannot establish the marginal impact of one additional
-            request. Annual totals assume constant demand and intensity; this is
-            a scenario, not a forecast.
+            {environmentContent.limitations}
           </p>
         </div>
       </div>

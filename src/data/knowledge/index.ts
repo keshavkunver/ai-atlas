@@ -31,7 +31,7 @@ export function termToInspection(term: Term): Inspection {
     technical: term.technical,
     why: term.why,
     // Definitions are authored educational summaries, not toy numerical data.
-    // Sources describe conceptual support, not a completed claim-by-claim audit.
+    // Field-specific editorial reviews are displayed separately; never certify the whole item.
     classification: "Unknown",
     sources: term.sources,
     metrics: [
