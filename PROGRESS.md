@@ -38,3 +38,13 @@ Updated December 3, 2026. Primary checkout: `ai-atlas`, branch `main`. Local-onl
 2. Add a licensed production tokenizer and richer sourced datasets only after defining provenance and performance constraints.
 3. Expand distinct workload journeys and context allocation controls.
 4. Configure a real author/repository URL when ready; publishing/deployment still requires explicit authorization.
+
+## Production-readiness audit — December 3, 2026
+
+Independent exploratory QA and automated accessibility testing found open launch-hardening work. The earlier passing implementation checks remain valid but did not cover these defects. Current recommendation: private beta; hold public launch until the report's gates are met.
+
+- Open defects: skip link resets the exhibit; browser/app history diverges and browser Back drops selected context; tiny nonzero environmental results display as zero; About dismissal loses keyboard focus.
+- Accessibility: confirmed shared-text contrast and interactive SVG semantics issues; undersized targets need correction/review.
+- Release gaps: CI, production-targeted/cross-browser browser tests, hosted header policy, identity/sharing assets, privacy-preserving error visibility and rollback verification.
+- Fresh audit checks: 35 unit tests, TypeScript and ESLint passed; dependency audit reported 0 vulnerabilities. No application code changed during this audit.
+- Detailed reproduction, evidence and acceptance gates: [production-readiness assessment](docs/qa/2026-12-03-production-readiness.md).

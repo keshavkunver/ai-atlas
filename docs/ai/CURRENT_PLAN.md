@@ -38,3 +38,9 @@ All three worker branches were integrated into main; the integrator completed th
 Verified: 35 unit tests, 5 Playwright scenarios (including offline/external-network-blocked operation and 4 viewport sizes), strict TypeScript, ESLint, formatting, production build, whitespace checks and npm audit (0 vulnerabilities). The same 5 browser scenarios also pass against the production server on localhost:3005. Actual screenshots are in docs/screenshots. No remote publication or deployment performed.
 
 Scope remains a reliable P0 educational experience with selected functional P1 reference exhibits. Expanded datasets, additional workload architectures, production tokenizer, full evaluation lab and advanced environmental/lifecycle modeling are explicitly deferred. No blockers prevent local use.
+
+## Production-readiness audit — December 3, 2026
+
+User requested an independent exploratory QA agent and a production-readiness assessment. The QA agent owns read-only browser exploration in its own browser context; the primary agent owns release/configuration review, automated accessibility checks and this report. No application changes or external publication are part of this audit. Findings distinguish confirmed release blockers, recommended hardening and documented product scope. Existing implementation validation above is historical evidence, not a claim that exploratory QA found no defects.
+
+Audit complete: docs/qa/2026-12-03-production-readiness.md records four confirmed exploratory defects, automated accessibility evidence and ordered release gates. App code is unchanged; no agent has outstanding implementation work. The next proposed task is a focused hardening pass with regression tests, followed by CI and preview preparation. Public release remains unauthorized.

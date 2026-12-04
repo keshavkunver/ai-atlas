@@ -1,0 +1,634 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "view": "world/1",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "count": 7,
+        "nodes": [
+          {
+            "target": [
+              ".sidebar-label"
+            ],
+            "html": "<div class=\"sidebar-label\">Explore the ecosystem</div>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.48 (foreground color: #697f99, background color: #0b1420, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".local-status"
+            ],
+            "html": "<span class=\"local-status\"><span></span>Local-first. Open to curiosity.</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.94 (foreground color: #5e7691, background color: #0b1420, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".rail-label > span > small"
+            ],
+            "html": "<small>Semantic zoom</small>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.06 (foreground color: #607b98, background color: #0d1826, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".inspector-dive > span > small"
+            ],
+            "html": "<small>Region</small>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.37 (foreground color: #718fae, background color: #172940, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".app-status > span:nth-child(1)"
+            ],
+            "html": "<span>AI ATLAS / EDUCATIONAL EXPLORER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.07 (foreground color: #5b7692, background color: #080f19, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "count": 1,
+        "nodes": [
+          {
+            "target": [
+              ".sidebar-exhibit > button"
+            ],
+            "html": "<button>Explore seven levels<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\"><path d=\"m9 18 6-6-6-6\"></path></svg></button>",
+            "summary": "Fix any of the following:\n  Target has insufficient size (113.3px by 15px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 15px instead of at least 24px."
+          }
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 14
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "view": "world/3",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "count": 6,
+        "nodes": [
+          {
+            "target": [
+              ".sidebar-label"
+            ],
+            "html": "<div class=\"sidebar-label\">Explore the ecosystem</div>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.48 (foreground color: #697f99, background color: #0b1420, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".local-status"
+            ],
+            "html": "<span class=\"local-status\"><span></span>Local-first. Open to curiosity.</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.94 (foreground color: #5e7691, background color: #0b1420, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".rail-label > span > small"
+            ],
+            "html": "<small>Semantic zoom</small>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.06 (foreground color: #607b98, background color: #0d1826, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".app-status > span:nth-child(1)"
+            ],
+            "html": "<span>AI ATLAS / EDUCATIONAL EXPLORER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.07 (foreground color: #5b7692, background color: #080f19, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".app-status > span:nth-child(2)"
+            ],
+            "html": "<span>Public references + clearly labeled simulations</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.07 (foreground color: #5b7692, background color: #080f19, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "description": "Ensure interactive controls are not nested as they are not always announced by screen readers or can cause focus problems for assistive technologies",
+        "count": 1,
+        "nodes": [
+          {
+            "target": [
+              "svg[viewBox=\"0 0 900 550\"]"
+            ],
+            "html": "<svg viewBox=\"0 0 900 550\" role=\"img\" aria-label=\"Interactive Data center architecture. Select a component below or in the diagram.\">",
+            "summary": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them."
+          }
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "count": 1,
+        "nodes": [
+          {
+            "target": [
+              ".sidebar-exhibit > button"
+            ],
+            "html": "<button>Explore seven levels<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\"><path d=\"m9 18 6-6-6-6\"></path></svg></button>",
+            "summary": "Fix any of the following:\n  Target has insufficient size (113.3px by 15px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 15px instead of at least 24px."
+          }
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "count": 23
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "view": "journey/1",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "count": 6,
+        "nodes": [
+          {
+            "target": [
+              ".sidebar-label"
+            ],
+            "html": "<div class=\"sidebar-label\">Explore the ecosystem</div>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.48 (foreground color: #697f99, background color: #0b1420, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".local-status"
+            ],
+            "html": "<span class=\"local-status\"><span></span>Local-first. Open to curiosity.</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.94 (foreground color: #5e7691, background color: #0b1420, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".rail-label > span > small"
+            ],
+            "html": "<small>Semantic zoom</small>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.06 (foreground color: #607b98, background color: #0d1826, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".app-status > span:nth-child(1)"
+            ],
+            "html": "<span>AI ATLAS / EDUCATIONAL EXPLORER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.07 (foreground color: #5b7692, background color: #080f19, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".app-status > span:nth-child(2)"
+            ],
+            "html": "<span>Public references + clearly labeled simulations</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.07 (foreground color: #5b7692, background color: #080f19, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "count": 1,
+        "nodes": [
+          {
+            "target": [
+              ".sidebar-exhibit > button"
+            ],
+            "html": "<button>Explore seven levels<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\"><path d=\"m9 18 6-6-6-6\"></path></svg></button>",
+            "summary": "Fix any of the following:\n  Target has insufficient size (113.3px by 15px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 15px instead of at least 24px."
+          }
+        ]
+      }
+    ],
+    "incomplete": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "view": "model/7",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "count": 6,
+        "nodes": [
+          {
+            "target": [
+              ".sidebar-label"
+            ],
+            "html": "<div class=\"sidebar-label\">Explore the ecosystem</div>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.48 (foreground color: #697f99, background color: #0b1420, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".local-status"
+            ],
+            "html": "<span class=\"local-status\"><span></span>Local-first. Open to curiosity.</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.94 (foreground color: #5e7691, background color: #0b1420, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".rail-label > span > small"
+            ],
+            "html": "<small>Semantic zoom</small>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.06 (foreground color: #607b98, background color: #0d1826, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".app-status > span:nth-child(1)"
+            ],
+            "html": "<span>AI ATLAS / EDUCATIONAL EXPLORER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.07 (foreground color: #5b7692, background color: #080f19, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".app-status > span:nth-child(2)"
+            ],
+            "html": "<span>Public references + clearly labeled simulations</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.07 (foreground color: #5b7692, background color: #080f19, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "count": 1,
+        "nodes": [
+          {
+            "target": [
+              ".sidebar-exhibit > button"
+            ],
+            "html": "<button>Explore seven levels<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\"><path d=\"m9 18 6-6-6-6\"></path></svg></button>",
+            "summary": "Fix any of the following:\n  Target has insufficient size (113.3px by 15px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 15px instead of at least 24px."
+          }
+        ]
+      }
+    ],
+    "incomplete": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "view": "impact/1",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "count": 6,
+        "nodes": [
+          {
+            "target": [
+              ".sidebar-label"
+            ],
+            "html": "<div class=\"sidebar-label\">Explore the ecosystem</div>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.48 (foreground color: #697f99, background color: #0b1420, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".local-status"
+            ],
+            "html": "<span class=\"local-status\"><span></span>Local-first. Open to curiosity.</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.94 (foreground color: #5e7691, background color: #0b1420, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".rail-label > span > small"
+            ],
+            "html": "<small>Semantic zoom</small>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.06 (foreground color: #607b98, background color: #0d1826, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".app-status > span:nth-child(1)"
+            ],
+            "html": "<span>AI ATLAS / EDUCATIONAL EXPLORER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.07 (foreground color: #5b7692, background color: #080f19, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".app-status > span:nth-child(2)"
+            ],
+            "html": "<span>Public references + clearly labeled simulations</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.07 (foreground color: #5b7692, background color: #080f19, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "count": 1,
+        "nodes": [
+          {
+            "target": [
+              ".sidebar-exhibit > button"
+            ],
+            "html": "<button>Explore seven levels<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\"><path d=\"m9 18 6-6-6-6\"></path></svg></button>",
+            "summary": "Fix any of the following:\n  Target has insufficient size (113.3px by 15px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 15px instead of at least 24px."
+          }
+        ]
+      }
+    ],
+    "incomplete": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "view": "training/1",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "count": 6,
+        "nodes": [
+          {
+            "target": [
+              ".sidebar-label"
+            ],
+            "html": "<div class=\"sidebar-label\">Explore the ecosystem</div>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.48 (foreground color: #697f99, background color: #0b1420, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".local-status"
+            ],
+            "html": "<span class=\"local-status\"><span></span>Local-first. Open to curiosity.</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.94 (foreground color: #5e7691, background color: #0b1420, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".rail-label > span > small"
+            ],
+            "html": "<small>Semantic zoom</small>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.06 (foreground color: #607b98, background color: #0d1826, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".app-status > span:nth-child(1)"
+            ],
+            "html": "<span>AI ATLAS / EDUCATIONAL EXPLORER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.07 (foreground color: #5b7692, background color: #080f19, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".app-status > span:nth-child(2)"
+            ],
+            "html": "<span>Public references + clearly labeled simulations</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.07 (foreground color: #5b7692, background color: #080f19, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "count": 1,
+        "nodes": [
+          {
+            "target": [
+              ".sidebar-exhibit > button"
+            ],
+            "html": "<button>Explore seven levels<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\"><path d=\"m9 18 6-6-6-6\"></path></svg></button>",
+            "summary": "Fix any of the following:\n  Target has insufficient size (113.3px by 15px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 15px instead of at least 24px."
+          }
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "view": "supply/1",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "count": 6,
+        "nodes": [
+          {
+            "target": [
+              ".sidebar-label"
+            ],
+            "html": "<div class=\"sidebar-label\">Explore the ecosystem</div>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.48 (foreground color: #697f99, background color: #0b1420, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".local-status"
+            ],
+            "html": "<span class=\"local-status\"><span></span>Local-first. Open to curiosity.</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.94 (foreground color: #5e7691, background color: #0b1420, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".rail-label > span > small"
+            ],
+            "html": "<small>Semantic zoom</small>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.06 (foreground color: #607b98, background color: #0d1826, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".app-status > span:nth-child(1)"
+            ],
+            "html": "<span>AI ATLAS / EDUCATIONAL EXPLORER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.07 (foreground color: #5b7692, background color: #080f19, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".app-status > span:nth-child(2)"
+            ],
+            "html": "<span>Public references + clearly labeled simulations</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.07 (foreground color: #5b7692, background color: #080f19, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "count": 1,
+        "nodes": [
+          {
+            "target": [
+              ".sidebar-exhibit > button"
+            ],
+            "html": "<button>Explore seven levels<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\"><path d=\"m9 18 6-6-6-6\"></path></svg></button>",
+            "summary": "Fix any of the following:\n  Target has insufficient size (113.3px by 15px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 15px instead of at least 24px."
+          }
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 9
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "view": "glossary/1",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "count": 6,
+        "nodes": [
+          {
+            "target": [
+              ".sidebar-label"
+            ],
+            "html": "<div class=\"sidebar-label\">Explore the ecosystem</div>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.48 (foreground color: #697f99, background color: #0b1420, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".local-status"
+            ],
+            "html": "<span class=\"local-status\"><span></span>Local-first. Open to curiosity.</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.94 (foreground color: #5e7691, background color: #0b1420, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".rail-label > span > small"
+            ],
+            "html": "<small>Semantic zoom</small>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.06 (foreground color: #607b98, background color: #0d1826, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".app-status > span:nth-child(1)"
+            ],
+            "html": "<span>AI ATLAS / EDUCATIONAL EXPLORER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.07 (foreground color: #5b7692, background color: #080f19, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".app-status > span:nth-child(2)"
+            ],
+            "html": "<span>Public references + clearly labeled simulations</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.07 (foreground color: #5b7692, background color: #080f19, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "count": 1,
+        "nodes": [
+          {
+            "target": [
+              ".sidebar-exhibit > button"
+            ],
+            "html": "<button>Explore seven levels<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\"><path d=\"m9 18 6-6-6-6\"></path></svg></button>",
+            "summary": "Fix any of the following:\n  Target has insufficient size (113.3px by 15px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 15px instead of at least 24px."
+          }
+        ]
+      }
+    ],
+    "incomplete": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "view": "world/1",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "count": 2,
+        "nodes": [
+          {
+            "target": [
+              ".app-status > span:nth-child(1)"
+            ],
+            "html": "<span>AI ATLAS / EDUCATIONAL EXPLORER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.07 (foreground color: #5b7692, background color: #080f19, font size: 5.3pt (7px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".app-status > span:nth-child(3)"
+            ],
+            "html": "<span><span class=\"status-dot\"></span>No API keys needed</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.07 (foreground color: #5b7692, background color: #080f19, font size: 5.3pt (7px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      },
+      {
+        "id": "target-size",
+        "impact": "serious",
+        "description": "Ensure touch targets have sufficient size and space",
+        "count": 2,
+        "nodes": [
+          {
+            "target": [
+              "label:nth-child(1) > input[type=\"checkbox\"]"
+            ],
+            "html": "<input type=\"checkbox\" checked=\"\">",
+            "summary": "Fix any of the following:\n  Target has insufficient size (13px by 13px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 22px instead of at least 24px."
+          },
+          {
+            "target": [
+              "label:nth-child(3) > input[type=\"checkbox\"]"
+            ],
+            "html": "<input type=\"checkbox\" checked=\"\">",
+            "summary": "Fix any of the following:\n  Target has insufficient size (13px by 13px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 22px instead of at least 24px."
+          }
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "count": 1
+      },
+      {
+        "id": "color-contrast",
+        "count": 13
+      }
+    ]
+  }
+]
