@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import { TermGuide } from "./knowledge/TermGuide";
+import { TermText } from "./knowledge/TermText";
 import { scheduleRequest } from "@/lib/scheduler";
 import {
   ArrowDownRight,
@@ -223,13 +225,27 @@ export default function PhysicalExplorer({
         </div>
         <span className="pill">Representative architecture</span>
       </header>
+      <TermGuide
+        termIds={
+          level === 2
+            ? ["cloud-region", "data-center"]
+            : level === 3
+              ? ["data-center", "gpu", "nvidia"]
+              : level === 4
+                ? ["gpu", "hbm", "distributed-computing"]
+                : ["gpu", "tensor-core", "quantization"]
+        }
+        technical={technical}
+        onInspect={onInspect}
+        onNavigate={onNavigate}
+      />
       <div className={`physical-canvas ${playing ? "flows-playing" : ""}`}>
         <div className="canvas-coordinates">
           {LEVEL_LABELS[level - 1]} / System dependencies
         </div>
         <svg
           viewBox="0 0 900 550"
-          role="img"
+          role="group"
           aria-label={`Interactive ${LEVEL_LABELS[level - 1]} architecture. Select a component below or in the diagram.`}
         >
           <defs>
@@ -408,11 +424,18 @@ export default function PhysicalExplorer({
           </span>
           <h2>{selected?.title ?? "Everything is connected."}</h2>
           <p>
-            {selected
-              ? technical
-                ? selected.technical
-                : selected.description
-              : "Select a glowing node to discover its role, engineering trade-offs and related concepts. This is a conceptual system, not an actual operator facility."}
+            <TermText
+              text={
+                selected
+                  ? technical
+                    ? selected.technical
+                    : selected.description
+                  : "Select a glowing node to discover its role, engineering trade-offs and related concepts. This is a conceptual system, not an actual operator facility."
+              }
+              technical={technical}
+              onInspect={onInspect}
+              onNavigate={onNavigate}
+            />
           </p>
         </div>
         <button

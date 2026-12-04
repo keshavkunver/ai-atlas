@@ -27,3 +27,11 @@ Semantic levels 1–5 render geography/physical diagrams; 6–7 render the trans
 ## Extensibility
 
 Add a source-validated location to the geography catalog or a new educational entity and valid relationships to the graph. New features should implement the shared contract and keep deterministic calculations in `src/lib`. A future evaluation lab can use the same module boundary and provenance types; it should not present toy metrics as production benchmark scores.
+
+## Evidence and explanation layer
+
+`src/types/knowledge.ts` defines Claim, Term and verification status. Each geographic object adapts three distinct assertions into Inspection.claims; claim evidence references stable source IDs and locators. Supported geographic presence uses an enforced 90-day review window. `getClaimStatus` does not return supported when evidence, valid sources or review metadata are missing. `validateKnowledge` checks graph-like references, alias identity, dates, URL syntax and freshness without pretending to verify natural-language truth.
+
+The glossary imports the shared term registry. Global search adapts a term to the inspector without changing the current exhibit. TermText segments only explicitly passed prose, honoring aliases and first occurrence. TermDefinition uses a native modal dialog rendered through a portal, with a mobile sheet layout, explicit focus restoration and a single-open controller. More detail opens the existing inspector; related-view navigation is an explicit action. No DOM-wide markup rewriting or runtime content API is used.
+
+Navigation snapshots are namespaced in browser history state and preserve Next.js-owned state. Native/app back and forward restore inspected context. Direct semantic entry falls back to a parent by replacing the entry, rather than creating a back loop. The keyboard skip action focuses main without changing the route fragment. About captures its opener once to remain correct under development effect replay.

@@ -2,9 +2,9 @@
 
 AI Atlas is suitable for a private beta, but I recommend holding a public launch until the navigation and accessibility defects below are fixed and a repeatable production release check exists. The current architecture is adequate: this work does not require a database, authentication, paid APIs, or a new rendering stack.
 
-Audit date: December 3, 2026. Application commit: `1a82250`. Tested against the local production server on port 3005. This session changed documentation only; the findings remain open. No external deployment or repository publication was performed.
+Audit date: December 3, 2026. Application commit: `1a82250`. Tested against the local production server on port 3005. This original audit changed documentation only. A subsequent implementation fixed QA-01 through QA-04; current closure and remaining release work are recorded in [knowledge verification](2026-12-03-knowledge-verification.md). The reproduction table below preserves the original failures. No external deployment or repository publication was performed.
 
-## Confirmed exploratory defects
+## Original confirmed exploratory defects
 
 Priorities describe this project's release triage, rather than claiming a crash or security exploit. P1 blocks the recommended public launch; P2 is a targeted defect to resolve in the same hardening pass.
 
@@ -34,8 +34,8 @@ Recommended gate: fix confirmed serious findings, assess all incomplete items, a
 
 These are launch preparation tasks, not evidence that an attacker exploited the app.
 
-- **CI:** no `.github/workflows` exists. Add a clean `npm ci` workflow with a pinned supported Node runtime, typecheck, lint, unit tests, build and production browser checks. Preserve reports/traces as CI artifacts.
-- **Production browser harness:** `playwright.config.ts` starts `npm run dev` and accepts any existing server at port 3005. A release job must build first, start its own production server and disable server reuse in CI. Add new-session onboarding tests: the current suite always pre-dismisses onboarding.
+- **CI (subsequently configured):** the original audit found no `.github/workflows`. A knowledge workflow is now committed; remote execution is pending. The release requires a clean `npm ci` workflow with a pinned supported Node runtime, typecheck, lint, unit tests, build and production browser checks. Preserve reports/traces as CI artifacts.
+- **Production browser harness (subsequently added):** the original config started `npm run dev` and accepted any existing server. An explicit production mode and no-reuse CI setting are now committed and the 16-scenario suite passed against production. Add new-session onboarding tests: the current suite always pre-dismisses onboarding.
 - **Browser coverage:** existing automated tests use Chromium only. Add Firefox/WebKit coverage for release-critical paths, plus real iOS Safari/Android Chrome touch smoke tests. Add manual keyboard and screen-reader checks.
 - **HTTP policy:** local production HTML has no explicit CSP, frame protection, nosniff or Referrer-Policy. Define a policy compatible with the app's inline styling and Next.js boot scripts, test it on preview, and verify hosted headers. Avoid introducing a nonce strategy that silently sacrifices prerendering without a deliberate trade-off. HTTPS/HSTS must be checked at the actual hosting boundary.
 - **Public identity and sharing:** there is no configured remote repository/domain; favicon, robots and sitemap requests return 404. Layout metadata includes only title/description, with no canonical/OG/Twitter configuration. Add a real icon and generated sharing image; configure canonical/robots/sitemap against the chosen domain. Preview deployments should not be indexed. A missing robots file alone does not mean search engines cannot index the app.

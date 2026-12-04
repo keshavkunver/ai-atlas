@@ -1,0 +1,46 @@
+name: Knowledge integrity
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 8 * * 1"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run data:check
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+      - if: github.event_name != 'schedule'
+        run: npx playwright install --with-deps chromium
+      - if: github.event_name != 'schedule'
+        run: npm run test:e2e
+        env:
+          CI: "true"
+          ATLAS_PRODUCTION_TESTS: "1"
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-failure-evidence
+          path: test-results/
+          if-no-files-found: ignore
+      - if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: npm run data:links
+      - if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-link-review
+          path: test-results/source-links.json
+          if-no-files-found: ignore

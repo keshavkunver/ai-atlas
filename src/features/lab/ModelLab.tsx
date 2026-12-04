@@ -10,6 +10,8 @@ import {
   samplingDistribution,
 } from "@/lib/math";
 import "./lab.css";
+import { TermGuide } from "@/components/knowledge/TermGuide";
+import { TermText } from "@/components/knowledge/TermText";
 const stages = [
   [
     "Tokenization",
@@ -129,6 +131,12 @@ export default function ModelLab({
         </div>
         <span className="pill">Illustrative, local calculations</span>
       </header>
+      <TermGuide
+        termIds={["transformer", "token", "inference"]}
+        technical={technical}
+        onInspect={onInspect}
+        onNavigate={onNavigate}
+      />
       <div className="lab-tabs" role="group" aria-label="Laboratory view">
         <button
           aria-pressed={tab === "transformer"}
@@ -194,7 +202,14 @@ export default function ModelLab({
           <div className="lab-panel stage-description">
             <p className="eyebrow">SELECTED STAGE / {selected + 1}</p>
             <h2>{stages[selected][0]}</h2>
-            <p>{stages[selected][1]}</p>
+            <p>
+              <TermText
+                text={stages[selected][1]}
+                technical={technical}
+                onInspect={onInspect}
+                onNavigate={onNavigate}
+              />
+            </p>
             <button
               className="secondary-button"
               onClick={() => {

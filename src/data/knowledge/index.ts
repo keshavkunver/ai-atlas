@@ -1,10 +1,10 @@
 import type { Inspection } from "@/types/atlas";
 import type { Claim, Term, VerificationStatus } from "@/types/knowledge";
 import { sources } from "./sources";
-import { claims } from "./claims";
+import { claims, geographicEvidence } from "./claims";
 import { terms } from "./terms";
 export { sources, claims, terms };
-export { geographicEvidence } from "./claims";
+export { geographicEvidence };
 const normalize = (value: string) => value.trim().toLowerCase();
 export function getTerm(idOrAlias: string): Term | undefined {
   const query = normalize(idOrAlias);
@@ -38,7 +38,7 @@ export function termToInspection(term: Term): Inspection {
       {
         label: "Evidence scope",
         value: term.sources.length
-          ? "Conceptual references; definition review not certified"
+          ? "Simplified definition with supporting references"
           : "Authored definition; source review pending",
       },
       ...(term.misconception
@@ -51,6 +51,14 @@ export function termToInspection(term: Term): Inspection {
       .filter((value): value is Term => !!value)
       .map((value) => ({ label: value.term, level: value.level })),
   };
+}
+function isSourceUrl(value: string | undefined): boolean {
+  try {
+    const url = new URL(value ?? "");
+    return url.protocol === "https:" && !!url.hostname;
+  } catch {
+    return false;
+  }
 }
 const today = () => new Date().toISOString().slice(0, 10);
 function dateValue(value: string): number | undefined {
@@ -67,7 +75,16 @@ export function getClaimStatus(
 ): VerificationStatus {
   if (!["Supported", "Partially supported"].includes(claim.verification))
     return claim.verification;
-  if (!claim.reviewedDate) return "Unreviewed";
+  if (
+    !claim.reviewedDate ||
+    !claim.evidence.length ||
+    claim.evidence.some(
+      (ref) => !isSourceUrl(sources[ref.sourceId]?.url) || !ref.locator.trim(),
+    )
+  )
+    return "Unreviewed";
+  if (geographicEvidence[claim.subjectId] && claim.reviewAfterDays !== 90)
+    return "Unreviewed";
   const reviewed = dateValue(claim.reviewedDate),
     current = dateValue(now);
   if (reviewed === undefined || current === undefined || reviewed > current)
@@ -96,6 +113,8 @@ export function validateKnowledge(now = today()): string[] {
     if (["Supported", "Partially supported"].includes(claim.verification)) {
       if (!claim.evidence.length) errors.push(`${claim.id}: missing evidence`);
       if (!claim.reviewedDate) errors.push(`${claim.id}: missing review date`);
+      if (geographicEvidence[claim.subjectId] && claim.reviewAfterDays !== 90)
+        errors.push(`${claim.id}: geographic review interval must be 90 days`);
     }
     for (const evidence of claim.evidence) {
       if (!sources[evidence.sourceId])
@@ -113,8 +132,7 @@ export function validateKnowledge(now = today()): string[] {
       errors.push(`${claim.id}: stale evidence review`);
   }
   for (const [id, source] of Object.entries(sources)) {
-    if (!source.url || !/^https:\/\//.test(source.url))
-      errors.push(`${id}: invalid source URL`);
+    if (!isSourceUrl(source.url)) errors.push(`${id}: invalid source URL`);
     checkDate(source.verifiedDate, id);
     checkDate(source.publicationDate, id);
   }

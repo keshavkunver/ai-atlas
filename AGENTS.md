@@ -8,7 +8,7 @@ An educational, local-first AI infrastructure explorer. No authentication, paid 
 
 ## Architecture
 
-Next.js App Router, React, strict TypeScript. The application shell owns navigation, explanation mode, shared inspector, and semantic level. Feature modules expose default components consuming FeatureProps from src/types/atlas.ts. Pure numerical logic lives in src/lib; content and provenance are separate from rendering. Bundled SVG geography and interactive architecture diagrams provide an offline, accessible fallback without WebGL. Keep browser-only code in client components.
+Next.js App Router, React, strict TypeScript. The application shell owns navigation, explanation mode, shared inspector, and semantic level. Feature modules expose default components consuming FeatureProps from src/types/atlas.ts. Pure numerical logic lives in src/lib; content and provenance are separate from rendering. Sources, field-level claims and shared term definitions live in src/data/knowledge; the glossary must reuse that registry. TermText is only for plain authored prose, never inside buttons, links, form labels or interactive SVGs. Bundled SVG geography and interactive architecture diagrams provide an offline, accessible fallback without WebGL. Keep browser-only code in client components.
 
 ## Conventions
 
@@ -16,7 +16,7 @@ Use descriptive names, typed public interfaces, functional React components, sem
 
 ## Development
 
-Node 22.12+ (or 24 LTS); npm install; npm run dev (port 3005). Do not change pinned ports. npm test, npm run typecheck, npm run lint, npm run build; npm run test:e2e for browser flows. Tests must cover formulas, invalid inputs, graph relationships and navigation. Never share node_modules between worktrees.
+Node 22.12+ (or 24 LTS); npm install; npm run dev (port 3005). Do not change pinned ports. npm test, npm run typecheck, npm run lint, npm run build; npm run test:e2e for browser flows. Run npm run data:check when editing content/evidence; npm run data:links is an explicit network check that reports blocked sources separately. Never advance a review date automatically or infer factual support from HTTP availability. Tests must cover formulas, invalid inputs, graph relationships and navigation. Never share node_modules between worktrees.
 
 ## Collaboration
 

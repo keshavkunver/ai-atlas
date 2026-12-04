@@ -98,3 +98,40 @@ describe("registry integrity regressions", () => {
     expect(getClaimStatus(claims[2], "2027-12-03")).toBe("Unreviewed");
   });
 });
+it("does not display supported review status without usable evidence", () => {
+  expect(getClaimStatus({ ...claims[0], evidence: [] }, "2026-12-03")).toBe(
+    "Unreviewed",
+  );
+  expect(
+    getClaimStatus(
+      {
+        ...claims[0],
+        evidence: [{ sourceId: "not-in-registry", locator: "row" }],
+      },
+      "2026-12-03",
+    ),
+  ).toBe("Unreviewed");
+});
+it("cannot bypass geographic freshness by omitting the review interval", () => {
+  const original = claims[0].reviewAfterDays;
+  try {
+    delete claims[0].reviewAfterDays;
+    expect(getClaimStatus(claims[0], "2026-12-03")).toBe("Unreviewed");
+    expect(validateKnowledge("2026-12-03").join()).toMatch(/review interval/);
+  } finally {
+    claims[0].reviewAfterDays = original;
+  }
+});
+it("rejects malformed HTTPS source URLs", () => {
+  const term = terms.find((t) => t.id === "nvidia")!;
+  const source = term.sources[0];
+  const original = source.url;
+  try {
+    source.url = "https://";
+    expect(validateKnowledge("2026-12-03").join()).toMatch(
+      /invalid source URL/,
+    );
+  } finally {
+    source.url = original;
+  }
+});

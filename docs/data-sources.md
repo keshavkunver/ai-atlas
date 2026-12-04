@@ -24,3 +24,11 @@ Public pages are references only. Their prose, images and proprietary diagrams h
 - **Unknown:** capacity, cooling, power and water for mapped operator locations, unless a future source substantiates a value.
 
 Update verification dates only after actually checking the source. Keep exact facility coordinates and proprietary configurations out of approximate regional catalogs. New dataset ingestion must record licensing and scope before rendering.
+
+## Claim-level implementation
+
+The bundled source registry is `src/data/knowledge/sources.ts`; `claims.ts` records 42 geographic assertions across 14 locations. Presence claims have a named source locator, December 3 review date and 90-day review interval. Approximate marker positions are illustrative and not subject to factual facility-location certification. Operating values remain unknown. The inspector exposes these independently with expandable evidence details.
+
+The shared term registry preserves all 26 original glossary definitions and adds NVIDIA, TSMC, ASML and cloud region. These are simplified authored explanations with conceptual primary references. A source being registered is not a completed independent review of every definition; explanation badges do not claim such certification. Source scope is visible in cards and inspector details.
+
+Maintenance commands: `npm run data:check` validates registry structure and current review ages; `npm run data:links` reports HTTP availability to `test-results/source-links.json`. A confirmed 404/410 is a missing document. A 403, timeout or network failure requires manual review and does not establish that the underlying claim is false. No command changes review dates or promotes verification status. On this implementation pass: 20 URLs checked, 19 successful, TSMC 403, no 404/410.

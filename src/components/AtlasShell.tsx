@@ -32,6 +32,9 @@ import { useExplorer } from "@/stores/explorer";
 import { LEVEL_LABELS, type Mode, type Inspection } from "@/types/atlas";
 import { projectConfig } from "@/lib/config";
 import PhysicalExplorer from "./PhysicalExplorer";
+import { searchTerms, termToInspection } from "@/data/knowledge";
+import { TermText } from "./knowledge/TermText";
+import { ClaimEvidence } from "./knowledge/ClaimEvidence";
 const Loading = () => (
   <div className="loading-view">
     <Globe2 size={34} />
@@ -154,12 +157,26 @@ function Inspector({ item }: { item: Inspection }) {
         <span className="eyebrow">{item.subtitle}</span>
         <h2>{item.title}</h2>
         <span className="classification">
-          <Check size={12} />
-          {item.classification}
+          {item.classification === "Verified public data" && !item.claims ? (
+            <Check size={12} />
+          ) : (
+            <BookOpen size={12} />
+          )}
+          {item.claims
+            ? "Mixed evidence"
+            : item.id.startsWith("term-")
+              ? "Sourced explanation"
+              : item.classification}
         </span>
         <p className="inspector-description">
-          {s.technical ? item.technical : item.description}
+          <TermText
+            text={s.technical ? item.technical : item.description}
+            technical={s.technical}
+            onInspect={s.inspect}
+            onNavigate={s.dive}
+          />
         </p>
+        {item.claims && <ClaimEvidence claims={item.claims} />}
         {item.metrics && (
           <dl className="inspector-metrics">
             {item.metrics.map((m) => (
@@ -172,12 +189,26 @@ function Inspector({ item }: { item: Inspection }) {
         )}
         <section>
           <h3>Why it matters</h3>
-          <p>{item.why}</p>
+          <p>
+            <TermText
+              text={item.why}
+              technical={s.technical}
+              onInspect={s.inspect}
+              onNavigate={s.dive}
+            />
+          </p>
         </section>
         {!s.technical && (
           <details>
             <summary>Technical details</summary>
-            <p>{item.technical}</p>
+            <p>
+              <TermText
+                text={item.technical}
+                technical={s.technical}
+                onInspect={s.inspect}
+                onNavigate={s.dive}
+              />
+            </p>
           </details>
         )}
         {item.nextLevel && (
@@ -218,10 +249,16 @@ function Inspector({ item }: { item: Inspection }) {
           {item.sources.map((source, i) => (
             <details key={i}>
               <summary>{source.name}</summary>
+              {source.scope && (
+                <p>
+                  <strong>Evidence scope: </strong>
+                  {source.scope}
+                </p>
+              )}
               <p>{source.methodology}</p>
               <p>{source.limitations}</p>
               {source.verifiedDate && (
-                <small>Verified {source.verifiedDate}</small>
+                <small>Reviewed {source.verifiedDate}</small>
               )}
               {source.license && <small>License: {source.license}</small>}
               {source.url && (
@@ -243,14 +280,27 @@ function Inspector({ item }: { item: Inspection }) {
 }
 function About({ close }: { close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
   useEffect(() => {
+    opener.current ??=
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     ref.current?.showModal();
+    return () => {
+      queueMicrotask(() => {
+        if (opener.current?.isConnected) opener.current.focus();
+      });
+    };
   }, []);
   return (
     <dialog
       className="about-dialog"
       ref={ref}
-      onCancel={close}
+      onCancel={(event) => {
+        event.preventDefault();
+        close();
+      }}
       onClick={(e) => {
         if (e.target === e.currentTarget) close();
       }}
@@ -344,6 +394,12 @@ export default function AtlasShell() {
     ecosystem[0];
   const results = search.trim()
     ? [
+        ...searchTerms(search.trim()).map((term) => ({
+          item: termToInspection(term),
+          level: term.level,
+          label: term.kind,
+          navigate: false,
+        })),
         ...ecosystem
           .filter((n) =>
             `${n.title} ${n.description}`
@@ -354,6 +410,7 @@ export default function AtlasShell() {
             item: n,
             level: n.level,
             label: LEVEL_LABELS[n.level - 1],
+            navigate: true,
           })),
         ...locations
           .filter((n) =>
@@ -365,6 +422,7 @@ export default function AtlasShell() {
             item: inspectLocation(n),
             level: 1 as const,
             label: n.city,
+            navigate: true,
           })),
       ].slice(0, 7)
     : [];
@@ -384,7 +442,14 @@ export default function AtlasShell() {
   }
   return (
     <div className={`atlas-app ${s.inspectorOpen ? "inspector-visible" : ""}`}>
-      <a className="skip-link" href="#main-canvas">
+      <a
+        className="skip-link"
+        href="#main-canvas"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById("main-canvas")?.focus();
+        }}
+      >
         Skip to exploration
       </a>
       <header className="topbar">
@@ -424,11 +489,11 @@ export default function AtlasShell() {
           {search.trim() && (
             <div className="search-results">
               {results.length ? (
-                results.map(({ item: n, level, label }) => (
+                results.map(({ item: n, level, label, navigate }) => (
                   <button
-                    key={n.id}
+                    key={`${navigate ? "entity" : "term"}-${n.id}`}
                     onClick={() => {
-                      s.dive(level);
+                      if (navigate) s.dive(level);
                       s.inspect(n);
                       setSearch("");
                     }}

@@ -86,7 +86,8 @@ export const claims: Claim[] = Object.entries(geographicEvidence).flatMap(
         id: `${subjectId}-presence`,
         subjectId,
         label: "Public listing",
-        statement: `${subjectId}: the provider lists this regional or city association.`,
+        statement:
+          "The operator’s public documentation lists this region or city association.",
         classification: "Verified public data",
         verification: "Supported",
         evidence: [{ sourceId, locator }],
@@ -99,7 +100,7 @@ export const claims: Claim[] = Object.entries(geographicEvidence).flatMap(
       {
         id: `${subjectId}-coordinates`,
         subjectId,
-        label: "Map marker",
+        label: "Approximate regional reference",
         statement:
           "Rounded city / region reference; not an exact facility location.",
         classification: "Illustrative example",
@@ -111,7 +112,7 @@ export const claims: Claim[] = Object.entries(geographicEvidence).flatMap(
       {
         id: `${subjectId}-operations`,
         subjectId,
-        label: "Capacity / power / water",
+        label: "Unknown operational values",
         statement:
           "Operational capacity, power, water, cooling and workload availability are unknown in this dataset.",
         classification: "Unknown",

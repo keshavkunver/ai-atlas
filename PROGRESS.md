@@ -17,8 +17,8 @@ Updated December 3, 2026. Primary checkout: `ai-atlas`, branch `main`. Local-onl
 
 ## Validation performed
 
-- `npm test`: **35 tests passed** across 7 unit suites.
-- `npm run test:e2e`: **5 browser scenarios passed** against development and production servers. Includes world interactions, semantic levels, explanations, playback, input recalculation, reference modes, search, About dialog, normalized links, blocked external-network requests and responsive layouts.
+- `npm test`: **59 tests passed**, with the opt-in link-availability test skipped by default and run separately.
+- `npm run test:e2e`: **16 browser scenarios passed** against development and production servers. Includes world interactions, semantic levels, explanations, playback, input recalculation, reference modes, search, About dialog, normalized links, blocked external-network requests and responsive layouts.
 - Visual screenshots reviewed at 1440×900, 1280×800, 768×1024 and 390×844; extra mobile laboratory/impact/reference captures are in docs/screenshots.
 - `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm run build`, and `git diff --check`: passed.
 - `npm audit --audit-level=moderate`: **0 reported vulnerabilities** after patching Vitest.
@@ -43,9 +43,9 @@ Updated December 3, 2026. Primary checkout: `ai-atlas`, branch `main`. Local-onl
 
 Independent exploratory QA and automated accessibility testing found open launch-hardening work. The earlier passing implementation checks remain valid but did not cover these defects. Current recommendation: private beta; hold public launch until the report's gates are met.
 
-- Open defects: skip link resets the exhibit; browser/app history diverges and browser Back drops selected context; tiny nonzero environmental results display as zero; About dismissal loses keyboard focus.
-- Accessibility: confirmed shared-text contrast and interactive SVG semantics issues; undersized targets need correction/review.
-- Release gaps: CI, production-targeted/cross-browser browser tests, hosted header policy, identity/sharing assets, privacy-preserving error visibility and rollback verification.
+- The four original defects were reproduced and subsequently fixed during the evidence/explanations implementation: skip navigation, mixed history/context, small nonzero values and About focus. New regressions cover each.
+- Accessibility: shared contrast/target styling and physical SVG semantics were improved. The new targeted audit has no automated violations; incomplete SVG checks, real-device and screen-reader review remain.
+- Remaining release gaps: remote CI execution, cross-browser/manual acceptance, hosted header policy, identity/sharing assets, privacy-preserving error visibility and rollback verification. CI configuration and a production test-server mode are now committed.
 - Fresh audit checks: 35 unit tests, TypeScript and ESLint passed; dependency audit reported 0 vulnerabilities. No application code changed during this audit.
 - Detailed reproduction, evidence and acceptance gates: [production-readiness assessment](docs/qa/2026-12-03-production-readiness.md).
 
@@ -54,5 +54,16 @@ Independent exploratory QA and automated accessibility testing found open launch
 - Checked official AWS/Google/TSMC/ASML references for all 14 mapped geographic associations. Those sources support listing/presence or city association, not precise map coordinates, capacities, consumption or actual AI request routes.
 - Reviewed NVIDIA's official filing to distinguish the company/design role from third-party fabrication. Proposed short definitions distinguish companies, hardware, facilities and metrics.
 - Identified a provenance gap: record-level badges and hardcoded dates need claim-level evidence/locators; current URL/coordinate tests do not establish factual correctness. Simulator inputs remain explicit assumptions.
-- Proposed a shared sourced term registry powering inline accessible popovers, the glossary, global search and inspector. No application implementation or data reclassification performed.
+- The assessment produced the approved shared-registry proposal; the implementation below now powers accessible definitions, the glossary, search and inspector.
 - Detailed evidence, interaction contracts and next steps: [verification and explanations proposal](docs/proposals/2026-12-03-data-verification-and-term-explanations.md).
+
+## Implemented evidence and mini explanations — December 3, 2026
+
+- Added 42 per-field claims for 14 mapped associations: supported public listing with source locator/review date, illustrative marker position, and unknown operational values. Mixed records no longer receive a blanket verified badge.
+- Added a 30-term shared registry, preserving the original 26 glossary definitions and adding NVIDIA, TSMC, ASML and cloud region. Contextual explanations distinguish companies, facilities, hardware and metrics and include references, scope, related views and misconception notes.
+- Integrated explicit prose annotations and quick definitions into physical/model/journey/inspector views; PUE/WUE have accessible explanations alongside simulator controls. The world view also offers introductory definitions. Opening a definition preserves exploration and journey state; navigation is explicit.
+- Added registry integrity/freshness and optional HTTP-link commands plus a GitHub Actions workflow. Review dates are never refreshed automatically. Link audit: 20 URLs, 19 successful, TSMC 403 manual review, no 404/410.
+- Fixed all four original functional QA findings as dependencies of this work, including truthful precision for small nonzero impact results.
+- Verified 59 unit tests, 12 data-validation checks, 16 browser scenarios against production, TypeScript, lint, formatting and build. Targeted automated accessibility checks show no violations in checked states; manual/cross-browser release checks remain.
+- Verification evidence and remaining limits: [knowledge verification](docs/qa/2026-12-03-knowledge-verification.md).
+- Root integrated all three isolated workers; no outstanding worker implementation remains. Public deployment is still unauthorized.

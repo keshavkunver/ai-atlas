@@ -61,7 +61,7 @@
   font-size: 12px;
   margin: 0 0 20px;
 }
-.impact-field:first-of-type {
+.impact-field:has(select) {
   display: block;
 }
 .impact-field select {

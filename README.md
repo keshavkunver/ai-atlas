@@ -14,6 +14,8 @@ A local-first scientific exhibit connecting the physical AI ecosystem to the mat
 - **Model laboratory:** illustrative token splitting, inspectable transformer stages, context budget, KV-cache and precision memory estimates, editable matrices, calculated causal attention with adjustable queries, toy embedding similarity, and temperature/top-k/top-p sampling with a reproducible seed.
 - **Resources & Impact:** scenario presets, configurable demand, daily/annual periods, energy boundary, PUE, WUE, grid water and carbon assumptions. Changes update energy, load, tokens, operational water and carbon, a flow breakdown and labeled sensitivity range.
 - **Connected reference exhibits:** step-through training/inference comparison, an inspectable supply dependency graph, and a searchable glossary with visualization links.
+- **Contextual explanations:** 30 shared company/technical definitions power the glossary, global search and click/tap/keyboard explanation cards. Definitions include source links and related views without changing your exploration until you choose to navigate.
+- **Field-specific evidence:** every mapped location separates supported presence, illustrative placement and unknown operations, with exact source locators and review windows.
 - Beginner/technical explanations, a shared contextual inspector, hash deep links, reduced-motion support, keyboard navigation, responsive layouts, and per-view error recovery.
 
 ![Representative data-center architecture](docs/screenshots/data-center.png)
@@ -39,6 +41,8 @@ npm run lint              # ESLint + Next.js/React rules
 npm run build             # production compilation and prerendering
 npm run test:e2e          # Chromium browser flows and four viewport screenshots
 npm run format:check
+npm run data:check        # registry integrity and current review windows
+npm run data:links        # optional network availability report; not factual certification
 ```
 
 For browser tests, install Chromium once if it is absent:
@@ -47,7 +51,7 @@ For browser tests, install Chromium once if it is absent:
 npx playwright install chromium
 ```
 
-Playwright starts the development server, or reuses the server on port 3005. It checks map controls, markers and filters, semantic levels, prompt playback, input recalculation, explanation modes, reference navigation, and layout at 1440×900, 1280×800, 768×1024 and 390×844. Screenshots in this README are generated from the application, not mockups. Mobile screenshot: [390×844](docs/screenshots/world-mobile.png).
+Playwright starts the development server, or reuses the server on port 3005. Set `ATLAS_PRODUCTION_TESTS=1` after building to start a production test server instead; CI refuses server reuse. It checks map controls, markers and filters, semantic levels, prompt playback, input recalculation, explanation modes, reference navigation, and layout at 1440×900, 1280×800, 768×1024 and 390×844. Screenshots in this README are generated from the application, not mockups. Mobile screenshot: [390×844](docs/screenshots/world-mobile.png).
 
 ## Architecture
 
@@ -77,9 +81,19 @@ See [architecture](docs/architecture.md), [sources](docs/data-sources.md), [simu
 
 ## Methodology and integrity
 
-Public sources establish that a region or company facility role exists; map positions are approximate city/region references, never verified facility coordinates. There are no fabricated capacity or utilization figures. Illustrative architecture, toy model calculations, published references and user-configured scenarios carry separate classifications. Assumptions are visible in the interface.
+Public sources establish that a region or company facility role exists; map positions are approximate city/region references, never verified facility coordinates. There are no fabricated capacity or utilization figures. Illustrative architecture, toy model calculations, published references and user-configured scenarios carry separate classifications. A location-level badge does not certify unknown fields. Supported presence claims cite individual table rows and become stale after their 90-day review window; the app does not refresh review dates automatically. Assumptions are visible in the interface.
 
 For an IT-bounded request factor: IT kWh = requests × Wh/request ÷ 1,000; facility kWh = IT kWh × PUE. For a facility-bounded factor, facility energy is supplied directly and IT energy is recovered by dividing by PUE. Direct water uses liters per IT kWh; upstream electricity water and carbon use facility kWh. Period is applied once. Token count does not secretly change an independently supplied per-request energy factor.
+
+## Maintain evidence and definitions
+
+`src/data/knowledge/` is the shared source/claim/term registry. Keep aliases, definitions, related terms and citations there; the glossary reuses it. Source scope remains visible in explanation cards and inspector details. Only claim-level human review can support a factual assertion; a successful HTTP response cannot.
+
+`npm run data:check` fails for missing or dangling evidence, ambiguous aliases, malformed URLs, future dates and expired geographic reviews. `npm run data:links` writes `test-results/source-links.json`; 404/410 documents fail the check, while blocked requests/timeouts are listed for manual review. `.github/workflows/knowledge.yml` runs clean-checkout integrity/build checks on changes and weekly; scheduled/manual runs also produce a source-link artifact. The workflow has not run remotely because this repository has no configured remote.
+
+On the December 3 audit, all 20 source URLs were checked: 19 successful responses, TSMC blocked automated access with HTTP 403, no 404/410 responses. This does not replace the earlier content review or certify every educational sentence. See [the evidence/explanations proposal](docs/proposals/2026-12-03-data-verification-and-term-explanations.md) and [data sources](docs/data-sources.md).
+
+![NVIDIA explanation card](docs/screenshots/definition-nvidia-1440.png)
 
 ## Deploy
 

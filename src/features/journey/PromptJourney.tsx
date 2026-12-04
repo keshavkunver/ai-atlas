@@ -9,6 +9,7 @@ import {
   stages,
 } from "@/lib/journey";
 import "./journey.css";
+import { TermText } from "@/components/knowledge/TermText";
 export default function PromptJourney({
   technical,
   onInspect,
@@ -216,7 +217,12 @@ export default function PromptJourney({
           </div>
           <h2>{current.name}</h2>
           <p aria-live="polite">
-            {technical ? current.technical : current.description}
+            <TermText
+              text={technical ? current.technical : current.description}
+              technical={technical}
+              onInspect={onInspect}
+              onNavigate={onNavigate}
+            />
           </p>
           <div>
             <button

@@ -54,3 +54,11 @@ Assessment complete: docs/proposals/2026-12-03-data-verification-and-term-explan
 ## Active implementation — evidence and contextual explanations
 
 User approved the proposal. Implementation contract/ownership: docs/superpowers/plans/2026-12-03-knowledge-layer.md. Root integrates in primary checkout; isolated workers own knowledge data, explanation components and navigation respectively. Preserve existing modules and simulator assumptions. No external publication authorized. Validation and closure will be recorded here and in PROGRESS.md.
+
+## Evidence/explanations implementation complete — December 3, 2026
+
+All worker branches integrated. The live implementation uses 42 field-specific claims and 30 shared terms; the glossary/search/inspector and explicit prose annotations reuse the registry. Source scope, locators, review dates and stale status are visible. Three isolated workers owned knowledge, components and navigation; root completed integration, maintenance checks, precision/focus/skip fixes and QA. No worker has pending edits.
+
+Validation: 59 unit tests passed (one opt-in link test skipped by default and explicitly passed separately), 12 data checks, 16 production browser scenarios, strict TypeScript, ESLint, formatting, build and whitespace checks. Link audit: 20 URLs, 19 successful, TSMC 403/manual review, no 404/410. Targeted axe audit: no automated violations in six checked states; incomplete SVG review remains. See docs/qa/2026-12-03-knowledge-verification.md.
+
+The approved plan tasks are complete. Prior assessment/QA notes above are historical; this section and PROGRESS.md describe current status. Remaining launch work is hosted policy/metadata/operations, remote CI execution and cross-browser/real-device/screen-reader acceptance. Public deployment is still unauthorized. Production preview runs on port 3005.

@@ -45,3 +45,19 @@
 **Decision:** Upgrade Vitest to 4.1.12 after the first install reported advisories; preserve a lockfile and rerun tests.
 
 **Why:** The new application should not start with known vulnerable test tooling. The existing numerical tests work with the patched release.
+
+## 2026-12-03 — Field-level evidence and shared explanations
+
+**Decision:** Separate factual presence, illustrative geography and unknown operations into individual claims; share one source/term registry across map inspection, glossary, search and inline definitions.
+
+**Why:** A whole-record verification badge implied more certainty than public listings establish. Shared definitions prevent drifting copy. Reviewed claim locators make the asserted scope inspectable, while stale reviews fail content validation rather than silently refreshing dates.
+
+**Trade-off:** Source presence, schema validation and HTTP availability cannot certify natural-language truth. A human still reviews evidence against each assertion; all technical summaries are not blanket-certified. Public sources may block automated checks, so link results distinguish missing documents from manual-review cases.
+
+## 2026-12-03 — Native explanation dialogs and browser navigation snapshots
+
+**Decision:** Use an explicit click/tap/keyboard dialog with source and related-view actions, not a hover-only tooltip or global automatic HTML replacement. Keep route/object/playback state unchanged when opening or dismissing an explanation. Reconcile app navigation with browser history snapshots.
+
+**Why:** Interactive source/navigation controls need reliable focus and touch behavior. Native modality constrains focus and lets explanations fit narrow screens. A single history model avoids the previous disagreement between browser Back and the app's own Back button.
+
+**Trade-off:** An explanation temporarily covers part of the visualization. Short first-layer definitions and optional deeper detail keep this bounded. Real screen-reader and cross-browser validation remains part of release readiness.

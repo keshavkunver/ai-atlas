@@ -3,6 +3,8 @@ import { useState } from "react";
 import type { FeatureProps } from "@/types/atlas";
 import { calculateImpact, type ImpactInputs } from "@/lib/impact";
 import "./impact.css";
+import { TermDefinition } from "@/components/knowledge/TermDefinition";
+import { formatQuantity } from "@/lib/format";
 const initial: ImpactInputs = {
   users: 1000,
   requests: 10,
@@ -33,11 +35,11 @@ const fields: [
   ["carbon", "Grid carbon intensity", "g CO₂e / facility kWh", 0, 2000],
   ["gridWater", "Electricity water intensity", "L / facility kWh", 0, 100],
 ];
-const fmt = (n: number) =>
-  n.toLocaleString(undefined, { maximumFractionDigits: 2 });
+const fmt = (n: number) => formatQuantity(n);
 export default function ImpactSimulator({
   technical,
   onInspect,
+  onNavigate,
 }: FeatureProps) {
   const [inputs, setInputs] = useState<ImpactInputs>(initial);
   const [uncertainty, setUncertainty] = useState(30);
@@ -168,9 +170,19 @@ export default function ImpactSimulator({
             </select>
           </label>
           {fields.map(([key, label, unit, min, max]) => (
-            <label className="impact-field" key={key}>
+            <div className="impact-field" key={key}>
               <span>
                 {label}
+                {(key === "pue" || key === "wue") && (
+                  <TermDefinition
+                    termId={key}
+                    technical={technical}
+                    onInspect={onInspect}
+                    onNavigate={onNavigate}
+                  >
+                    {key.toUpperCase()}
+                  </TermDefinition>
+                )}
                 <small>{unit}</small>
               </span>
               <input
@@ -184,7 +196,7 @@ export default function ImpactSimulator({
                   set(key, Math.min(max, Math.max(min, Number(e.target.value))))
                 }
               />
-            </label>
+            </div>
           ))}
         </div>
         <div className="impact-results" aria-live="polite">

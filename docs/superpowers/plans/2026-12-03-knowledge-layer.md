@@ -27,9 +27,9 @@ Root establishes src/types/knowledge.ts and optional Inspection.claims contract 
 
 ## Tasks and checks
 
-- [ ] Knowledge: write failing tests for field-specific classifications, absent evidence, unsupported source IDs, stale/future review dates, aliases, location source locators and shared definitions; implement registries and map adapters; test.
-- [ ] Explanations: write term-segmentation tests (aliases, word boundaries, first occurrence, no substring corruption); build explicitly rendered prose annotations and native modal popover/sheet with focus restoration; browser-test integration.
-- [ ] Navigation: reproduce mixed Back/context failures with tests; reconcile snapshots; test direct entry, forward, duplicate route, selection and reload. Root skip action focuses main without changing hash. About returns focus to trigger.
-- [ ] Integration: replace isolated glossary source with shared registry, add global term search and sourced inspector definitions, show claim-level evidence on mapped records. Add clear assumption labels to simulator.
-- [ ] Maintenance: add npm data:check structural/age check and explicit manual link-check command with machine-readable output. CI validates registry and reports stale evidence; it never stamps verification dates or auto-certifies text.
-- [ ] Verify: unit suite, typecheck, lint, format, data checks, build, production Playwright flows, keyboard/modal/popover focus, context preservation, four viewport screenshots and targeted accessibility audit. Document remaining release gaps separately from this feature.
+- [x] Knowledge: write failing tests for field-specific classifications, absent evidence, unsupported source IDs, stale/future review dates, aliases, location source locators and shared definitions; implement registries and map adapters; test.
+- [x] Explanations: write term-segmentation tests (aliases, word boundaries, first occurrence, no substring corruption); build explicitly rendered prose annotations and native modal popover/sheet with focus restoration; browser-test integration.
+- [x] Navigation: reproduce mixed Back/context failures with tests; reconcile snapshots; test direct entry, forward, duplicate route, selection and reload. Root skip action focuses main without changing hash. About returns focus to trigger.
+- [x] Integration: replace isolated glossary source with shared registry, add global term search and sourced inspector definitions, show claim-level evidence on mapped records. Add clear assumption labels to simulator.
+- [x] Maintenance: add npm data:check structural/age check and explicit manual link-check command with machine-readable output. CI validates registry and reports stale evidence; it never stamps verification dates or auto-certifies text.
+- [x] Verify: unit suite, typecheck, lint, format, data checks, build, production Playwright flows, keyboard/modal/popover focus, context preservation, four viewport screenshots and targeted accessibility audit. Document remaining release gaps separately from this feature.

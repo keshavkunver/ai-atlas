@@ -15,6 +15,7 @@ import {
 } from "@/data/geography/infrastructure";
 import type { FeatureProps } from "@/types/atlas";
 import "./world.css";
+import { TermGuide } from "@/components/knowledge/TermGuide";
 const projection = geoNaturalEarth1().scale(162).translate([500, 310]);
 const path = geoPath(projection);
 const topology = geography as unknown as Topology<{
@@ -314,6 +315,12 @@ export default function WorldExplorer({
           Explore a representative region <span>↗</span>
         </button>
       </div>
+      <TermGuide
+        termIds={["data-center", "nvidia", "cloud-region"]}
+        technical={technical}
+        onInspect={onInspect}
+        onNavigate={onNavigate}
+      />
       <details className="world-directory">
         <summary>
           Browse {points.length} mapped locations · accessible list

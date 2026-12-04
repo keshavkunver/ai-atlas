@@ -8,6 +8,7 @@ import {
   trainingSteps,
 } from "./content";
 import "../journey/journey.css";
+import { getTerm, termToInspection } from "@/data/knowledge";
 export default function ReferenceExplorer({
   view,
   technical,
@@ -22,7 +23,12 @@ export default function ReferenceExplorer({
     description: string,
     detail: string,
     level: Level,
-  ) =>
+  ) => {
+    const term = getTerm(name);
+    if (term) {
+      onInspect(termToInspection(term));
+      return;
+    }
     onInspect({
       id: name,
       title: name,
@@ -43,6 +49,7 @@ export default function ReferenceExplorer({
       ],
       nextLevel: level,
     });
+  };
   if (view === "training")
     return (
       <section className="feature-scroll">
@@ -330,6 +337,7 @@ export default function ReferenceExplorer({
         {matches.map((item) => (
           <article className="glossary-term" key={item.term}>
             <h2>{item.term}</h2>
+            <span className="pill">{item.kind}</span>
             <p>{technical ? item.technical : item.definition}</p>
             <button
               className="secondary-button"

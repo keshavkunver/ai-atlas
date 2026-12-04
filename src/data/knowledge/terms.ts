@@ -243,6 +243,38 @@ const references: Record<string, string[]> = {
   wue: ["microsoft-efficiency"],
   "semiconductor-fabrication": ["asml-lithography"],
 };
+const contextNotes: Record<string, { why: string; misconception: string }> = {
+  "data-center": {
+    why: "Computing depends on physical power, cooling and connectivity, not only software.",
+    misconception:
+      "Not every data center runs AI, and a cloud region can span several facilities.",
+  },
+  gpu: {
+    why: "Neural networks use repeated arithmetic operations that can often be carried out in parallel.",
+    misconception:
+      "GPU is a processor category, not a company; NVIDIA is one supplier.",
+  },
+  token: {
+    why: "Models consume and generate token sequences; tokenization affects context capacity and processing work.",
+    misconception:
+      "A token is not always a whole word, and tokenizers differ between models.",
+  },
+  inference: {
+    why: "Inference is the work performed when a trained model produces an output for an application.",
+    misconception:
+      "Ordinary inference does not automatically update model weights.",
+  },
+  pue: {
+    why: "PUE distinguishes total facility electricity from the electricity used by IT equipment.",
+    misconception:
+      "PUE describes overhead, not total energy demand, carbon intensity or model quality.",
+  },
+  wue: {
+    why: "A water factor is only meaningful with its energy denominator and water-accounting boundary.",
+    misconception:
+      "WUE figures can use different water boundaries; compare consumption and withdrawal definitions carefully.",
+  },
+};
 export const terms: Term[] = legacy.map((entry) => {
   const id = ids(entry.term);
   return {
@@ -265,7 +297,10 @@ export const terms: Term[] = legacy.map((entry) => {
               ].includes(id)
             ? "Infrastructure"
             : "Model concept",
-    why: `Understanding ${entry.term} helps connect the model, hardware and infrastructure layers of this exhibit.`,
+    why:
+      contextNotes[id]?.why ??
+      `Understanding ${entry.term} helps connect the model, hardware and infrastructure layers of this exhibit.`,
+    misconception: contextNotes[id]?.misconception,
     relatedTermIds:
       id === "gpu"
         ? ["nvidia", "data-center"]

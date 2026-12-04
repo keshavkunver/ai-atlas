@@ -9,9 +9,10 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   webServer: {
-    command: "npm run dev",
+    command:
+      process.env.ATLAS_PRODUCTION_TESTS === "1" ? "npm start" : "npm run dev",
     url: "http://localhost:3005",
-    reuseExistingServer: true,
+    reuseExistingServer: !process.env.CI,
     timeout: 60000,
   },
   reporter: "list",

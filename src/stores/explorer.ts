@@ -127,7 +127,7 @@ export const useExplorer = create<ExplorerState>((set, get) => ({
           level: previous.level,
           selected: previous.selected,
         },
-      ],
+      ].slice(-30),
     });
     writeSnapshot(snapshot(get()), true);
   },

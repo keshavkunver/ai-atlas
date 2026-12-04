@@ -2,7 +2,7 @@
 
 AI Atlas should attach evidence to individual factual claims and explain unfamiliar names/terms where visitors encounter them. The existing glossary, typed source metadata and inspector can support this without adding a model API, database or separate encyclopedia interface.
 
-This is an assessment and proposed implementation, not an implemented feature. Application code is unchanged. The production-readiness defects in docs/qa/2026-12-03-production-readiness.md remain open.
+This proposal was approved and implemented. The following assessment/design records the intended scope; current checks, defect closure and remaining release work are in [knowledge verification](../qa/2026-12-03-knowledge-verification.md).
 
 ## Findings from the current source audit
 
@@ -18,7 +18,7 @@ Reviewed December 3, 2026. The scope below is public listing/geographic associat
 
 All 14 mapped geographic associations have public support at the stated scope. Their rounded coordinates remain illustrative. Facility capacity, power, cooling, water and actual request location remain unknown. The 14 points are a curated selection, not global totals, coverage estimates or a density sample.
 
-### Important gaps
+### Gaps identified before implementation
 
 - `inspectLocation()` attaches the same hardcoded verification date and broad badge to every listing. Source metadata does not currently identify the exact assertion or supporting table row.
 - `MapLocation` holds one source URL; it cannot distinguish evidence for region name, equipment role and approximate positioning.
@@ -115,7 +115,7 @@ The initial explanation should be one or two plain-language sentences, around 20
 
 ### Initial editorial examples
 
-These are proposed copy examples, not newly rendered app content.
+These editorial examples record the proposal. The implemented shared term registry is now the source of truth for rendered definitions.
 
 | Term and kind            | Short explanation                                                                                                                  | Important distinction                                                                                                                                                                            |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
