@@ -62,3 +62,7 @@ All worker branches integrated. The live implementation uses 42 field-specific c
 Validation: 59 unit tests passed (one opt-in link test skipped by default and explicitly passed separately), 12 data checks, 16 production browser scenarios, strict TypeScript, ESLint, formatting, build and whitespace checks. Link audit: 20 URLs, 19 successful, TSMC 403/manual review, no 404/410. Targeted axe audit: no automated violations in six checked states; incomplete SVG review remains. See docs/qa/2026-12-03-knowledge-verification.md.
 
 The approved plan tasks are complete. Prior assessment/QA notes above are historical; this section and PROGRESS.md describe current status. Remaining launch work is hosted policy/metadata/operations, remote CI execution and cross-browser/real-device/screen-reader acceptance. Public deployment is still unauthorized. Production preview runs on port 3005.
+
+## Active factual review and corrections
+
+User authorized subagent research and necessary updates. Current ownership/contracts: docs/reviews/FACT_CHECK_PLAN.md. Three isolated workers review terms/company roles, geography/physical/supply infrastructure, and model/journey/training/math; root reviews environmental accounting and integrates a static, field-level evidence ledger with current-text checks. No external deployment authorized. Prior source presence checks are not blanket certification of educational content.

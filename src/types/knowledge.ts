@@ -41,3 +41,24 @@ export interface Term {
   relatedTermIds: string[];
   sources: Source[];
 }
+
+/** A static editorial snapshot. Never populate reviewedText from live content at runtime. */
+export interface FactReview {
+  id: string;
+  subjectId: string;
+  contentPath: string;
+  field: string;
+  reviewedText: string;
+  verdict:
+    | "Supported"
+    | "Qualified"
+    | "Corrected"
+    | "Illustrative"
+    | "Assumption"
+    | "Unresolved";
+  evidence: { sourceId: string; locator: string }[];
+  reviewedDate: string;
+  reviewer: string;
+  scope: string;
+  notes?: string;
+}
