@@ -1,0 +1,340 @@
+import type { Term } from "@/types/knowledge";
+import { sources } from "./sources";
+const legacy: {
+  term: string;
+  definition: string;
+  technical: string;
+  level: number;
+}[] = [
+  {
+    term: "AI",
+    definition: "Systems built to perform tasks associated with intelligence.",
+    technical:
+      "An umbrella category including learning, planning, perception and language systems.",
+    level: 1,
+  },
+  {
+    term: "Machine learning",
+    definition:
+      "Methods that learn patterns from examples instead of only explicit rules.",
+    technical:
+      "Optimization of a parameterized function against data and an objective.",
+    level: 6,
+  },
+  {
+    term: "Deep learning",
+    definition:
+      "Machine learning using neural networks with many processing layers.",
+    technical:
+      "Composition of learned nonlinear transformations trained with gradient-based optimization.",
+    level: 6,
+  },
+  {
+    term: "LLM",
+    definition:
+      "A large language model predicts and generates sequences of tokens.",
+    technical:
+      "A language model parameterized by a large neural network, often a decoder transformer.",
+    level: 6,
+  },
+  {
+    term: "Transformer",
+    definition:
+      "A neural architecture that uses attention to combine contextual information.",
+    technical:
+      "Blocks combine attention, feed-forward transformations, normalization and residual paths.",
+    level: 6,
+  },
+  {
+    term: "Token",
+    definition: "A piece of text represented as a vocabulary entry.",
+    technical:
+      "Tokenizer-specific discrete IDs, often byte/subword units rather than whole words.",
+    level: 6,
+  },
+  {
+    term: "Embedding",
+    definition:
+      "A learned list of numbers representing a token or another object.",
+    technical: "A dense vector representation in a model’s hidden space.",
+    level: 6,
+  },
+  {
+    term: "Attention",
+    definition:
+      "A mechanism for combining information from relevant positions.",
+    technical: "Scaled dot-product attention computes softmax(QKᵀ/√dₖ)V.",
+    level: 7,
+  },
+  {
+    term: "Inference",
+    definition: "Using a trained model to compute an output.",
+    technical:
+      "Forward computation generally uses fixed model parameters; it is distinct from optimization.",
+    level: 6,
+  },
+  {
+    term: "Training",
+    definition:
+      "Changing a model’s parameters using examples and an objective.",
+    technical:
+      "An optimizer updates trainable parameters using gradients of a loss.",
+    level: 6,
+  },
+  {
+    term: "GPU",
+    definition: "A processor designed to perform many operations in parallel.",
+    technical:
+      "Throughput-oriented architecture; AI performance also depends on bandwidth, precision and utilization.",
+    level: 5,
+  },
+  {
+    term: "Tensor core",
+    definition: "Specialized hardware for fast matrix operations.",
+    technical:
+      "Matrix multiply-accumulate units support selected numerical formats and tile shapes.",
+    level: 5,
+  },
+  {
+    term: "HBM",
+    definition: "High-bandwidth memory placed close to an accelerator.",
+    technical:
+      "Stacked DRAM with wide interfaces; capacity and bandwidth constrain model serving.",
+    level: 5,
+  },
+  {
+    term: "Quantization",
+    definition: "Representing numbers using fewer bits.",
+    technical:
+      "Lower precision can reduce memory and transfer requirements with accuracy and kernel trade-offs.",
+    level: 5,
+  },
+  {
+    term: "KV cache",
+    definition: "Stored attention information reused while generating text.",
+    technical:
+      "Per-layer key/value tensors avoid recomputing previous positions during autoregressive decoding.",
+    level: 6,
+  },
+  {
+    term: "Context window",
+    definition: "The maximum token sequence a model is configured to consider.",
+    technical:
+      "Usable context depends on architecture, positional scheme and serving memory budget.",
+    level: 6,
+  },
+  {
+    term: "RAG",
+    definition:
+      "Retrieving outside information to include in a model’s context.",
+    technical:
+      "Retrieval-augmented generation joins retrieval and prompting; it does not itself update weights.",
+    level: 6,
+  },
+  {
+    term: "AI agent",
+    definition:
+      "A system that uses a model to choose steps or tools toward a goal.",
+    technical:
+      "An orchestration loop can combine inference, state, tools and termination criteria.",
+    level: 6,
+  },
+  {
+    term: "Data center",
+    definition:
+      "A facility housing computing equipment and its supporting systems.",
+    technical:
+      "Power distribution, cooling, networking and physical systems support IT loads.",
+    level: 3,
+  },
+  {
+    term: "PUE",
+    definition: "Facility energy divided by the energy used by IT equipment.",
+    technical:
+      "Power Usage Effectiveness = total facility energy / IT energy over the same boundary and interval.",
+    level: 3,
+  },
+  {
+    term: "WUE",
+    definition:
+      "Water use relative to IT energy for a specified boundary and period.",
+    technical:
+      "Water Usage Effectiveness commonly uses L/kWh; consumption/withdrawal and direct/indirect boundaries matter.",
+    level: 3,
+  },
+  {
+    term: "Fiber optics",
+    definition: "Communication using pulses of light through glass fibers.",
+    technical:
+      "Optical links connect network equipment; topology and peering affect routes.",
+    level: 2,
+  },
+  {
+    term: "Load balancing",
+    definition: "Distributing requests across available service resources.",
+    technical:
+      "Traffic distribution uses health, capacity and routing policy; model scheduling is a further layer.",
+    level: 4,
+  },
+  {
+    term: "Distributed computing",
+    definition: "Multiple connected computers working on a workload.",
+    technical:
+      "Communication and synchronization overhead influence scaling and fault tolerance.",
+    level: 4,
+  },
+  {
+    term: "Parallelism",
+    definition: "Doing multiple pieces of work at the same time.",
+    technical:
+      "Data, tensor and pipeline parallelism partition batches, tensors and model layers differently.",
+    level: 4,
+  },
+  {
+    term: "Semiconductor fabrication",
+    definition: "Manufacturing integrated circuits on semiconductor wafers.",
+    technical:
+      "Repeated deposition, patterning, etching and other process steps create devices and interconnects.",
+    level: 1,
+  },
+];
+
+const ids = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+const aliases: Record<string, string[]> = {
+  ai: ["artificial intelligence"],
+  llm: ["large language model"],
+  gpu: ["graphics processing unit", "GPUs"],
+  hbm: ["high-bandwidth memory"],
+  pue: ["Power Usage Effectiveness"],
+  wue: ["Water Usage Effectiveness"],
+  rag: ["retrieval-augmented generation"],
+  "kv-cache": ["key-value cache"],
+  "data-center": ["data centers", "datacenter"],
+};
+const references: Record<string, string[]> = {
+  "fiber-optics": ["corning-fiber"],
+  parallelism: ["nvidia-parallelism"],
+  "distributed-computing": ["aws-distributed"],
+  ai: ["google-ml-glossary"],
+  "machine-learning": ["google-ml-glossary"],
+  "deep-learning": ["google-ml-glossary"],
+  quantization: ["google-ml-glossary"],
+  "ai-agent": ["hf-agents"],
+  "load-balancing": ["aws-balancing"],
+  transformer: ["transformer-paper"],
+  attention: ["transformer-paper"],
+  embedding: ["transformer-paper"],
+  training: ["transformer-paper"],
+  llm: ["hf-generation"],
+  token: ["hf-generation"],
+  inference: ["hf-generation"],
+  "kv-cache": ["hf-cache"],
+  "context-window": ["hf-cache"],
+  gpu: ["nvidia-dgx"],
+  "tensor-core": ["nvidia-tensor"],
+  hbm: ["nvidia-dgx"],
+  rag: ["rag-paper"],
+  "data-center": ["doe-datacenters"],
+  pue: ["microsoft-efficiency"],
+  wue: ["microsoft-efficiency"],
+  "semiconductor-fabrication": ["asml-lithography"],
+};
+export const terms: Term[] = legacy.map((entry) => {
+  const id = ids(entry.term);
+  return {
+    ...entry,
+    id,
+    level: entry.level as Term["level"],
+    aliases: aliases[id] ?? [],
+    kind: ["gpu", "hbm", "tensor-core"].includes(id)
+      ? "Hardware"
+      : ["pue", "wue"].includes(id)
+        ? "Metric"
+        : id === "data-center"
+          ? "Facility"
+          : [
+                "fiber-optics",
+                "distributed-computing",
+                "load-balancing",
+                "parallelism",
+                "semiconductor-fabrication",
+              ].includes(id)
+            ? "Infrastructure"
+            : "Model concept",
+    why: `Understanding ${entry.term} helps connect the model, hardware and infrastructure layers of this exhibit.`,
+    relatedTermIds:
+      id === "gpu"
+        ? ["nvidia", "data-center"]
+        : id === "token"
+          ? ["llm", "inference"]
+          : [],
+    sources: (references[id] ?? []).map((key) => sources[key]),
+  };
+});
+terms.push(
+  {
+    id: "nvidia",
+    term: "NVIDIA",
+    aliases: [],
+    kind: "Company",
+    definition:
+      "A company that designs GPUs and accelerated-computing hardware and software used for tasks including AI.",
+    technical:
+      "Its business includes accelerated computing platforms; chip fabrication relies on third-party manufacturing partners.",
+    why: "Company, chip designer and chip factory are different roles in the supply chain.",
+    misconception:
+      "NVIDIA is a company, not a processor category or a foundry manufacturing all its own chips.",
+    level: 5,
+    relatedTermIds: ["gpu", "tsmc"],
+    sources: [sources["nvidia-10k"]],
+  },
+  {
+    id: "tsmc",
+    term: "TSMC",
+    aliases: ["Taiwan Semiconductor Manufacturing Company"],
+    kind: "Company",
+    definition:
+      "A semiconductor foundry that manufactures chips for other companies.",
+    technical:
+      "Fabrication operations manufacture integrated circuits; the map lists city associations, not AI chip production volumes.",
+    why: "Chip design and fabrication are separate supply-chain roles.",
+    level: 1,
+    relatedTermIds: ["semiconductor-fabrication", "asml"],
+    sources: [sources["tsmc-fabs"]],
+  },
+  {
+    id: "asml",
+    term: "ASML",
+    aliases: [],
+    kind: "Company",
+    definition:
+      "A company that supplies lithography equipment used in chip manufacturing.",
+    technical:
+      "Lithography systems project patterns onto photosensitive wafers during semiconductor fabrication.",
+    why: "Equipment makers supply the tools that foundries use to manufacture chips.",
+    misconception:
+      "ASML supplies manufacturing tools; it is not a cloud service or a chip foundry.",
+    level: 1,
+    relatedTermIds: ["semiconductor-fabrication", "tsmc"],
+    sources: [sources["asml-lithography"]],
+  },
+  {
+    id: "cloud-region",
+    term: "Cloud region",
+    aliases: ["cloud regions"],
+    kind: "Infrastructure",
+    definition:
+      "A provider-defined geographic area where cloud services run across service zones, according to that provider’s design.",
+    technical:
+      "Providers define region and zone boundaries differently. Region identifiers describe service geographies and do not identify individual facilities or request paths.",
+    why: "Regions affect service availability, resilience, latency and residency choices.",
+    misconception: "A region is not one data-center building.",
+    level: 2,
+    relatedTermIds: ["data-center"],
+    sources: [sources["aws-regions"], sources["google-regions"]],
+  },
+);

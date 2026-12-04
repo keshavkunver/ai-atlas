@@ -1,4 +1,5 @@
 import type { Inspection } from "@/types/atlas";
+import { claims, sources, geographicEvidence } from "@/data/knowledge";
 export type Layer = "cloud" | "fabrication" | "research";
 export interface MapLocation {
   id: string;
@@ -8,10 +9,11 @@ export interface MapLocation {
   coordinates: [number, number];
   layer: Layer;
   source: string;
+  providerRegionId?: string;
 }
 const aws =
-  "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/";
-const google = "https://cloud.google.com/about/locations";
+  "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html";
+const google = "https://docs.cloud.google.com/compute/docs/regions-zones";
 const tsmc = "https://www.tsmc.com/english/aboutTSMC/TSMC_Fabs";
 const rows: [string, string, string, string, number, number, Layer, string][] =
   [
@@ -164,7 +166,8 @@ export const locations: MapLocation[] = rows.map(
     city,
     coordinates: [x, y],
     layer,
-    source,
+    source: sources[geographicEvidence[id].sourceId].url ?? source,
+    providerRegionId: geographicEvidence[id].regionId,
   }),
 );
 export const layerLabels: Record<Layer, string> = {
@@ -192,7 +195,7 @@ export function inspectLocation(p: MapLocation): Inspection {
     subtitle: `${p.operator} / ${layerLabels[p.layer]}`,
     description:
       p.layer === "cloud"
-        ? "A publicly listed cloud region: a service geography containing multiple zones, not a single facility. The marker is an approximate regional reference."
+        ? "A publicly listed cloud region: a service geography with provider-defined service zones, not a single facility. The marker is an approximate regional reference."
         : p.layer === "fabrication"
           ? "A city with publicly listed TSMC fabrication operations. This marker does not identify a fab footprint or a specific AI chip production line."
           : "ASML develops and manufactures lithography equipment in Veldhoven. An equipment and research hub is distinct from a foundry or a cloud region.",
@@ -202,26 +205,15 @@ export function inspectLocation(p: MapLocation): Inspection {
       p.layer === "cloud"
         ? "Distributed compute balances latency, resilience, service availability, and data residency."
         : "Specialized equipment and manufacturing make AI accelerators possible long before a model reaches a data center.",
-    classification: "Verified public data",
+    classification: "Unknown",
+    claims: claims.filter((claim) => claim.subjectId === p.id),
     metrics: [
       { label: "Location", value: p.city },
       { label: "Coordinates", value: "Approximate city / region" },
       { label: "Capacity / power / water", value: "Unknown" },
       { label: "Cooling / connectivity / status", value: "Not assessed" },
     ],
-    sources: [
-      {
-        name: `${p.operator} official location documentation`,
-        url: p.source,
-        verifiedDate: "2026-12-03",
-        scope: p.city,
-        classification: "Verified public data",
-        methodology:
-          "Curated selection of public location listings. Coordinates rounded to city/region references.",
-        limitations:
-          "Not exhaustive. No exact facility locations, operational capacity, AI deployment, or real-time status inferred.",
-      },
-    ],
+    sources: [sources[geographicEvidence[p.id].sourceId]],
     ...(p.layer === "cloud" ? { nextLevel: 2 as const } : {}),
     related: [{ label: "Representative region", level: 2 }],
   };
