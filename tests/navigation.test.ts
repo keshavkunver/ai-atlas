@@ -54,3 +54,9 @@ it("preserves powered-by dependency direction", () => {
     type: "powered by",
   });
 });
+
+it("normalizes reference modes to their supported first level", () => {
+  for (const mode of ["journey", "impact", "training", "supply", "glossary"]) {
+    expect(parseLocation(`#${mode}/7`)).toEqual({ mode, level: 1 });
+  }
+});

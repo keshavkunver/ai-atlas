@@ -24,9 +24,39 @@ interface ExplorerState extends LocationState {
   toggleInspector: () => void;
   dismissOnboarding: () => void;
 }
-function writeHash(state: LocationState) {
-  if (typeof window !== "undefined")
-    window.history.pushState(null, "", locationHash(state));
+type Context = LocationState & { selected: Inspection | null };
+interface Snapshot extends Context {
+  history: Context[];
+}
+const snapshotKey = "atlasExploration";
+function snapshot(state: ExplorerState): Snapshot {
+  return {
+    mode: state.mode,
+    level: state.level,
+    selected: state.selected,
+    history: state.history,
+  };
+}
+function writeSnapshot(value: Snapshot, push = false) {
+  if (typeof window === "undefined") return;
+  const state = { ...window.history.state, [snapshotKey]: value };
+  window.history[push ? "pushState" : "replaceState"](
+    state,
+    "",
+    locationHash(value),
+  );
+}
+function readSnapshot(): Snapshot | null {
+  const value = window.history.state?.[snapshotKey] as Snapshot | undefined;
+  const location = parseLocation(window.location.hash);
+  if (
+    !value ||
+    value.mode !== location.mode ||
+    value.level !== location.level ||
+    !Array.isArray(value.history)
+  )
+    return null;
+  return value;
 }
 function save(key: string, value: string) {
   if (typeof window === "undefined") return;
@@ -52,24 +82,38 @@ export const useExplorer = create<ExplorerState>((set, get) => ({
       technical = localStorage.getItem("atlas-technical") === "true";
       onboarding = localStorage.getItem("atlas-onboarded") !== "true";
     } catch {}
+    const location = parseLocation(window.location.hash);
+    const saved = readSnapshot();
     set({
-      ...parseLocation(window.location.hash),
+      ...location,
+      selected: saved?.selected ?? null,
+      history: saved?.history ?? [],
       technical,
       onboarding,
       ready: true,
       inspectorOpen: window.innerWidth > 820,
     });
+    writeSnapshot(snapshot(get()));
   },
-  syncHash: () =>
+  syncHash: () => {
+    const location = parseLocation(window.location.hash);
+    const saved = readSnapshot();
     set({
-      ...parseLocation(window.location.hash),
-      selected: null,
+      ...location,
+      selected: saved?.selected ?? null,
+      history: saved?.history ?? [],
       ...(window.innerWidth <= 820 ? { inspectorOpen: false } : {}),
-    }),
+    });
+    // Both popstate and hashchange may report the same traversal. Replacing
+    // the current snapshot makes repeated notifications idempotent.
+    writeSnapshot(snapshot(get()));
+  },
   go: (mode, level = 1) => {
     const previous = get();
-    const location = { mode, level };
-    writeHash(location);
+    const location = parseLocation(locationHash({ mode, level }));
+    if (previous.mode === location.mode && previous.level === location.level)
+      return;
+    writeSnapshot(snapshot(previous));
     set({
       ...location,
       selected: null,
@@ -83,23 +127,38 @@ export const useExplorer = create<ExplorerState>((set, get) => ({
           level: previous.level,
           selected: previous.selected,
         },
-      ].slice(-30),
+      ],
     });
+    writeSnapshot(snapshot(get()), true);
   },
   dive: (level) => {
     const location = navigateLevel(level);
     get().go(location.mode, location.level);
   },
   back: () => {
-    const previous = get().history.at(-1);
+    const current = get();
+    if (typeof window !== "undefined" && readSnapshot()?.history.length) {
+      window.history.back();
+      return;
+    }
+    const previous = current.history.at(-1);
     if (previous) {
-      writeHash(previous);
-      set({ ...previous, history: get().history.slice(0, -1) });
-    } else if (get().level > 1) {
-      get().dive((get().level - 1) as Level);
-    } else get().go("world");
+      set({ ...previous, history: current.history.slice(0, -1) });
+    } else {
+      const location =
+        current.level > 1
+          ? navigateLevel(current.level - 1)
+          : { mode: "world" as const, level: 1 as const };
+      set({ ...location, selected: null, history: [] });
+    }
+    // A direct entry has no app predecessor. Replace it with its semantic
+    // parent so repeated app Back cannot loop or leave the application.
+    writeSnapshot(snapshot(get()));
   },
-  inspect: (item) => set({ selected: item, inspectorOpen: true }),
+  inspect: (item) => {
+    set({ selected: item, inspectorOpen: true });
+    writeSnapshot(snapshot(get()));
+  },
   toggleTechnical: () => {
     const technical = !get().technical;
     save("atlas-technical", String(technical));

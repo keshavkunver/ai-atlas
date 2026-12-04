@@ -25,6 +25,8 @@ export function parseLocation(hash: string): LocationState {
     return { mode: "world", level: 1 };
   if (mode === "world" && n >= 6) return navigateLevel(n);
   if (mode === "model" && n < 6) return { mode: "model", level: 6 };
+  if (mode !== "world" && mode !== "model")
+    return { mode: mode as Mode, level: 1 };
   return { mode: mode as Mode, level: n as Level };
 }
 export function locationHash(state: LocationState): string {
