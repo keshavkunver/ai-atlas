@@ -1,5 +1,5 @@
 import type { Term } from "@/types/knowledge";
-import { sources } from "./sources";
+import { termReviewSources as sources } from "../reviews/terms";
 const legacy: {
   term: string;
   definition: string;
@@ -18,7 +18,7 @@ const legacy: {
     definition:
       "Methods that learn patterns from examples instead of only explicit rules.",
     technical:
-      "Optimization of a parameterized function against data and an objective.",
+      "Learning a model from data; methods include neural networks, decision trees and other approaches.",
     level: 6,
   },
   {
@@ -26,7 +26,7 @@ const legacy: {
     definition:
       "Machine learning using neural networks with many processing layers.",
     technical:
-      "Composition of learned nonlinear transformations trained with gradient-based optimization.",
+      "Multiple learned processing layers, typically trained using gradient-based optimization.",
     level: 6,
   },
   {
@@ -47,7 +47,8 @@ const legacy: {
   },
   {
     term: "Token",
-    definition: "A piece of text represented as a vocabulary entry.",
+    definition:
+      "A discrete unit represented by a model vocabulary entry, often a text piece or special control symbol.",
     technical:
       "Tokenizer-specific discrete IDs, often byte/subword units rather than whole words.",
     level: 6,
@@ -56,7 +57,8 @@ const legacy: {
     term: "Embedding",
     definition:
       "A learned list of numbers representing a token or another object.",
-    technical: "A dense vector representation in a model’s hidden space.",
+    technical:
+      "A vector representation; token embeddings map vocabulary entries to learned vectors.",
     level: 6,
   },
   {
@@ -78,7 +80,7 @@ const legacy: {
     definition:
       "Changing a model’s parameters using examples and an objective.",
     technical:
-      "An optimizer updates trainable parameters using gradients of a loss.",
+      "In typical neural-network training, an optimizer updates trainable parameters using gradients of a loss.",
     level: 6,
   },
   {
@@ -90,7 +92,8 @@ const legacy: {
   },
   {
     term: "Tensor core",
-    definition: "Specialized hardware for fast matrix operations.",
+    definition:
+      "NVIDIA’s specialized hardware for accelerating matrix operations.",
     technical:
       "Matrix multiply-accumulate units support selected numerical formats and tile shapes.",
     level: 5,
@@ -128,7 +131,7 @@ const legacy: {
     definition:
       "Retrieving outside information to include in a model’s context.",
     technical:
-      "Retrieval-augmented generation joins retrieval and prompting; it does not itself update weights.",
+      "Retrieval-augmented generation conditions generation on retrieved information. Retrieval during inference does not update weights; RAG systems can also be trained or fine-tuned.",
     level: 6,
   },
   {
@@ -157,16 +160,17 @@ const legacy: {
   {
     term: "WUE",
     definition:
-      "Water use relative to IT energy for a specified boundary and period.",
+      "Water use relative to IT energy for a stated site/source boundary and reporting period.",
     technical:
-      "Water Usage Effectiveness commonly uses L/kWh; consumption/withdrawal and direct/indirect boundaries matter.",
+      "Site WUE commonly divides annual cooling and humidification water use in liters by annual IT electricity in kWh. Document site/source and consumption/withdrawal boundaries before comparison.",
     level: 3,
   },
   {
     term: "Fiber optics",
-    definition: "Communication using pulses of light through glass fibers.",
+    definition:
+      "Communication using light signals through optical fibers, commonly made of glass.",
     technical:
-      "Optical links connect network equipment; topology and peering affect routes.",
+      "Optical fibers carry information encoded in light and connect communications equipment.",
     level: 2,
   },
   {
@@ -194,7 +198,7 @@ const legacy: {
     term: "Semiconductor fabrication",
     definition: "Manufacturing integrated circuits on semiconductor wafers.",
     technical:
-      "Repeated deposition, patterning, etching and other process steps create devices and interconnects.",
+      "Many successive processing and patterning steps build interconnected structures on semiconductor wafers.",
     level: 1,
   },
 ];
@@ -216,32 +220,38 @@ const aliases: Record<string, string[]> = {
   "data-center": ["data centers", "datacenter"],
 };
 const references: Record<string, string[]> = {
-  "fiber-optics": ["corning-fiber"],
-  parallelism: ["nvidia-parallelism"],
-  "distributed-computing": ["aws-distributed"],
-  ai: ["google-ml-glossary"],
-  "machine-learning": ["google-ml-glossary"],
-  "deep-learning": ["google-ml-glossary"],
-  quantization: ["google-ml-glossary"],
-  "ai-agent": ["hf-agents"],
-  "load-balancing": ["aws-balancing"],
-  transformer: ["transformer-paper"],
-  attention: ["transformer-paper"],
-  embedding: ["transformer-paper"],
-  training: ["transformer-paper"],
-  llm: ["hf-generation"],
-  token: ["hf-generation"],
-  inference: ["hf-generation"],
-  "kv-cache": ["hf-cache"],
-  "context-window": ["hf-cache"],
-  gpu: ["nvidia-dgx"],
-  "tensor-core": ["nvidia-tensor"],
-  hbm: ["nvidia-dgx"],
-  rag: ["rag-paper"],
-  "data-center": ["doe-datacenters"],
-  pue: ["microsoft-efficiency"],
-  wue: ["microsoft-efficiency"],
-  "semiconductor-fabrication": ["asml-lithography"],
+  "fiber-optics": ["review-terms-corning-fiber"],
+  parallelism: ["review-terms-nvidia-parallelism"],
+  "distributed-computing": ["review-terms-aws-distributed"],
+  ai: ["review-terms-google-ml-glossary"],
+  "machine-learning": ["review-terms-google-ml-glossary"],
+  "deep-learning": ["review-terms-google-fundamentals"],
+  quantization: ["review-terms-hf-quantization"],
+  "ai-agent": ["review-terms-anthropic-agents"],
+  "load-balancing": ["review-terms-aws-balancing"],
+  transformer: ["review-terms-transformer-paper"],
+  attention: ["review-terms-transformer-paper"],
+  embedding: ["review-terms-transformer-paper"],
+  training: [
+    "review-terms-google-fundamentals",
+    "review-terms-transformer-paper",
+  ],
+  llm: ["review-terms-hf-generation"],
+  token: ["review-terms-hf-tokenizers"],
+  inference: ["review-terms-hf-generation"],
+  "kv-cache": ["review-terms-hf-cache"],
+  "context-window": [
+    "review-terms-google-ml-glossary",
+    "review-terms-hf-cache",
+  ],
+  gpu: ["review-terms-cuda-introduction", "review-terms-cuda-performance"],
+  "tensor-core": ["review-terms-nvidia-tensor", "review-terms-volta"],
+  hbm: ["review-terms-micron-hbm"],
+  rag: ["review-terms-rag-paper"],
+  "data-center": ["review-terms-aws-datacenter", "review-terms-aws-regions"],
+  pue: ["review-terms-microsoft-efficiency"],
+  wue: ["review-terms-microsoft-efficiency"],
+  "semiconductor-fabrication": ["review-terms-asml-manufacturing"],
 };
 const contextNotes: Record<string, { why: string; misconception: string }> = {
   "data-center": {
@@ -325,7 +335,7 @@ terms.push(
       "NVIDIA is a company, not a processor category or a foundry manufacturing all its own chips.",
     level: 5,
     relatedTermIds: ["gpu", "tsmc"],
-    sources: [sources["nvidia-10k"]],
+    sources: [sources["review-terms-nvidia-10k"]],
   },
   {
     id: "tsmc",
@@ -339,7 +349,7 @@ terms.push(
     why: "Chip design and fabrication are separate supply-chain roles.",
     level: 1,
     relatedTermIds: ["semiconductor-fabrication", "asml"],
-    sources: [sources["tsmc-fabs"]],
+    sources: [sources["review-terms-tsmc-profile"]],
   },
   {
     id: "asml",
@@ -349,13 +359,13 @@ terms.push(
     definition:
       "A company that supplies lithography equipment used in chip manufacturing.",
     technical:
-      "Lithography systems project patterns onto photosensitive wafers during semiconductor fabrication.",
+      "ASML’s lithography systems use light and optics to transfer patterns onto photosensitive wafers during semiconductor fabrication.",
     why: "Equipment makers supply the tools that foundries use to manufacture chips.",
     misconception:
       "ASML supplies manufacturing tools; it is not a cloud service or a chip foundry.",
     level: 1,
     relatedTermIds: ["semiconductor-fabrication", "tsmc"],
-    sources: [sources["asml-lithography"]],
+    sources: [sources["review-terms-asml-lithography"]],
   },
   {
     id: "cloud-region",
@@ -370,6 +380,9 @@ terms.push(
     misconception: "A region is not one data-center building.",
     level: 2,
     relatedTermIds: ["data-center"],
-    sources: [sources["aws-regions"], sources["google-regions"]],
+    sources: [
+      sources["review-terms-aws-regions"],
+      sources["review-terms-google-regions"],
+    ],
   },
 );
