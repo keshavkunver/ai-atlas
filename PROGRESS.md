@@ -48,3 +48,11 @@ Independent exploratory QA and automated accessibility testing found open launch
 - Release gaps: CI, production-targeted/cross-browser browser tests, hosted header policy, identity/sharing assets, privacy-preserving error visibility and rollback verification.
 - Fresh audit checks: 35 unit tests, TypeScript and ESLint passed; dependency audit reported 0 vulnerabilities. No application code changed during this audit.
 - Detailed reproduction, evidence and acceptance gates: [production-readiness assessment](docs/qa/2026-12-03-production-readiness.md).
+
+## Data credibility and mini explanations assessment — December 3, 2026
+
+- Checked official AWS/Google/TSMC/ASML references for all 14 mapped geographic associations. Those sources support listing/presence or city association, not precise map coordinates, capacities, consumption or actual AI request routes.
+- Reviewed NVIDIA's official filing to distinguish the company/design role from third-party fabrication. Proposed short definitions distinguish companies, hardware, facilities and metrics.
+- Identified a provenance gap: record-level badges and hardcoded dates need claim-level evidence/locators; current URL/coordinate tests do not establish factual correctness. Simulator inputs remain explicit assumptions.
+- Proposed a shared sourced term registry powering inline accessible popovers, the glossary, global search and inspector. No application implementation or data reclassification performed.
+- Detailed evidence, interaction contracts and next steps: [verification and explanations proposal](docs/proposals/2026-12-03-data-verification-and-term-explanations.md).
