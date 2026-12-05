@@ -79,3 +79,7 @@ Detailed domain coverage and unresolved claims: [review plan](docs/reviews/FACT_
 Final validation is recorded in docs/qa/2026-12-04-factual-review.md. Public launch gates from the production assessment remain open; no external deployment was performed.
 
 Final integration verified December 4: 425 frozen field snapshots; 79 unit tests and 17 production browser scenarios passed, alongside TypeScript, ESLint, formatting, build and whitespace checks. All three factual worker commits are integrated; no outstanding worker implementation. The opt-in network link sweep was not rerun across the expanded registry.
+
+## Portfolio presentation — December 5, 2026
+
+User authorized making the GitHub repository public and updating its presentation. Rewrote README around the project's educational purpose, exploration paths and engineering decisions, retaining practical setup, evidence limits, attribution and development instructions. Removed obsolete claims that the repository had no remote or had not been published. Repository is now public; description and topics were updated. README link/image validation, documentation formatting and 79 unit tests passed (one optional network test skipped). This does not deploy the app.

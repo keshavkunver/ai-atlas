@@ -1,126 +1,109 @@
 # AI Atlas
 
-**Explore the invisible infrastructure powering artificial intelligence.**
+An interactive guide to what happens behind an AI prompt, from data centers and chips to the math that produces the next token.
 
-A local-first scientific exhibit connecting the physical AI ecosystem to the mathematics behind a generated token. Open directly into an interactive atlas, follow a representative prompt journey, and move through seven levels of semantic zoom. No account, model API, paid service, or API key is needed.
+![AI Atlas world explorer](docs/screenshots/world-desktop.png)
 
-![World Explorer — actual application screenshot](docs/screenshots/world-desktop.png)
+## Why I built it
 
-## Explore
+AI is easy to experience through a chat box. The rest of the system is harder to see. A response depends on model weights and matrix operations, but also on servers, networking, electricity, cooling and a supply chain that spans countries.
 
-- **World Explorer:** bundled Natural Earth geography, 14 curated public cloud/fabrication/equipment references, marker clustering, pan/zoom, search, operator filters, independent layers, accessible location directory, and source inspection.
-- **Seven connected levels:** planet → representative region → isometric data center → accelerator cluster → conceptual GPU → decoder-only transformer → mathematics. Inspect dependencies, switch flows, use breadcrumbs/back controls and jump levels.
-- **Follow a Prompt:** editable prompt, 21 representative stages, play/pause, stepping, restart, speed, timeline, semantic jumps, and simulated response streaming. All responses come from clearly disclosed local educational examples.
-- **Model laboratory:** illustrative token splitting, inspectable transformer stages, context budget, KV-cache and precision memory estimates, editable matrices, calculated causal attention with adjustable queries, toy embedding similarity, and temperature/top-k/top-p sampling with a reproducible seed.
-- **Resources & Impact:** scenario presets, configurable demand, daily/annual periods, energy boundary, PUE, direct cooling consumption, grid water and electricity-related carbon assumptions. Changes update energy, load, tokens, assumed water consumption and electricity-related emissions, a flow breakdown and labeled sensitivity range.
-- **Connected reference exhibits:** step-through training/inference comparison, an inspectable supply dependency graph, and a searchable glossary with visualization links.
-- **Contextual explanations:** 30 shared company/technical definitions power the glossary, global search and click/tap/keyboard explanation cards. Definitions include source links and related views without changing your exploration until you choose to navigate.
-- **Editorial research:** frozen field-level reviews record exact wording, verdicts, primary-source sections and scope. Matching reviews appear in the inspector and explanations; changed wording requires renewed review. Assumptions and unresolved claims remain labeled. See [review documentation](docs/reviews/FACT_CHECK_PLAN.md).
-- **Field-specific evidence:** every mapped location separates supported presence, illustrative placement and unknown operations, with exact source locators and review windows.
-- Beginner/technical explanations, a shared contextual inspector, hash deep links, reduced-motion support, keyboard navigation, responsive layouts, and per-view error recovery.
+I built AI Atlas to connect those pieces in one place. The goal is to make it possible to start with a simple question, follow your curiosity, and gradually get into the technical details. You can move from a world map into a representative data center, inspect an accelerator, then work through the calculations behind attention and token selection.
 
-![Representative data-center architecture](docs/screenshots/data-center.png)
-![Prompt journey](docs/screenshots/prompt-journey.png)
+It is also a way to explore how software can explain a complicated subject. The interface combines diagrams, small experiments and short explanations so you can change something and see what happens.
+
+## Take a look around
+
+- **Explore the physical system.** Browse public cloud regions and company locations, then move through seven levels: planet, region, data center, cluster, accelerator, transformer and mathematics.
+- **Follow a prompt.** Step through a representative text-generation request, from sending the input to streaming a response. The playback uses local educational examples.
+- **Try the math.** Edit matrices, inspect causal attention, compare toy embeddings and experiment with temperature, top-k and top-p sampling.
+- **Change the assumptions.** Adjust demand, request energy and environmental factors to see how resource estimates change. Inputs and accounting boundaries are visible.
+- **Look up unfamiliar terms.** Open short explanations of NVIDIA, data centers, tokens, KV caches and other concepts without leaving the current view.
+
+There is no account to create or API key to supply. The app runs locally without a model service, and its geography and educational data are bundled.
+
+![Representative data-center view](docs/screenshots/data-center.png)
+
+![Prompt journey playback](docs/screenshots/prompt-journey.png)
+
+## What I focused on
+
+**Keeping the different scales connected.** Moving from a map to a chip should change what you can understand. Each level has its own representation, with shared search, inspection and navigation. Deep links and browser history preserve your place.
+
+**Making the calculations inspectable.** Matrix multiplication, attention, sampling, memory estimates and resource accounting live in pure TypeScript functions, separate from the interface. Small examples let you inspect the inputs and follow the result.
+
+**Being clear about what the app knows.** A public region listing does not reveal a facility's capacity, water use or the route taken by a real request. The app distinguishes sourced statements, approximate map positions, illustrative diagrams and user-selected assumptions. Field-level review records retain the exact wording and source sections that were checked; tests flag reviewed wording when it changes.
+
+**Making exploration accessible.** The interface includes keyboard navigation, focus restoration, reduced-motion support, beginner and technical explanations, and responsive layouts. Browser tests cover four viewport sizes. Manual screen-reader and broader device testing remain part of the release work.
+
+## Built with
+
+Next.js App Router, React, TypeScript and Zustand. Maps use d3-geo, topojson-client and bundled Natural Earth cartography. Diagrams use SVG, with CSS custom properties for styling. Vitest covers application logic and calculations; Playwright covers browser interactions.
+
+There is no backend API, database or external model dependency. Feature views load on demand, and only the active visualization mounts.
+
+```text
+src/
+  components/       Shared shell, inspector and explanations
+  features/         World, physical system, journey, model lab and resources
+  data/             Entities, geography, definitions, sources and review records
+  lib/              Calculations, navigation and journey logic
+  types/            Shared contracts
+```
+
+More detail: [architecture](docs/architecture.md) · [engineering decisions](docs/engineering-decisions.md) · [simulation methodology](docs/simulation-methodology.md)
 
 ## Run locally
 
-Use Node.js **22.12+** (or 24 LTS) and npm. The lockfile pins the tested dependency tree.
+Use Node.js **22.12+** or **24 LTS**, and npm.
 
 ```bash
+git clone https://github.com/keshavkunver/ai-atlas.git
+cd ai-atlas
 npm ci
 npm run dev
 ```
 
-Open **http://localhost:3005**. This project's assigned port is 3005; other workspace applications use different ports. Optional environment variables are documented in `.env.example`; neither is required. The GitHub link appears only when a real repository URL is configured.
+Open [localhost:3005](http://localhost:3005). No environment variables are required. Optional author and repository-link settings are documented in [.env.example](.env.example).
 
-## Verify
-
-```bash
-npm test                  # numerical, graph, navigation, scheduling and state tests
-npm run typecheck         # strict TypeScript
-npm run lint              # ESLint + Next.js/React rules
-npm run build             # production compilation and prerendering
-npm run test:e2e          # Chromium browser flows and four viewport screenshots
-npm run format:check
-npm run data:check        # registry integrity and current review windows
-npm run data:links        # optional network availability report; not factual certification
-```
-
-For browser tests, install Chromium once if it is absent:
+To run a production build locally:
 
 ```bash
-npx playwright install chromium
-```
-
-Playwright starts the development server, or reuses the server on port 3005. Set `ATLAS_PRODUCTION_TESTS=1` after building to start a production test server instead; CI refuses server reuse. It checks map controls, markers and filters, semantic levels, prompt playback, input recalculation, explanation modes, reference navigation, and layout at 1440×900, 1280×800, 768×1024 and 390×844. Screenshots in this README are generated from the application, not mockups. Mobile screenshot: [390×844](docs/screenshots/world-mobile.png).
-
-## Architecture
-
-Next.js App Router, React, strict TypeScript, Zustand, d3-geo, topojson-client, Lucide, CSS custom properties, Vitest, and Playwright. No server API or persistence service. Feature modules are dynamically imported; only the current visualization mounts.
-
-```mermaid
-flowchart TD
-    Shell[Application shell] --> State[Zustand navigation and inspector state]
-    State --> World[World Explorer / local Natural Earth geography]
-    State --> Physical[Regional / facility / cluster / GPU diagrams]
-    State --> Journey[Prompt journey reducer]
-    State --> Lab[Transformer and math laboratory]
-    State --> Impact[Resource scenario simulator]
-    State --> Reference[Training / supply chain / glossary]
-    Graph[Typed entity and relationship graph] --> Physical
-    Graph --> Search[Cross-ecosystem search and inspection]
-    Search --> State
-    Math[Pure numerical functions] --> Lab
-    Accounting[Pure accounting functions] --> Impact
-```
-
-Semantic zoom changes the representation, rather than enlarging the same image. Geographical zoom is independent. `#world/3` opens the representative data center, `#model/7` opens mathematics, and `#journey/1` opens Follow a Prompt. Invalid or mismatched deep links normalize to supported views. Back navigation restores the previously inspected object.
-
-`src/types/atlas.ts` defines shared feature, inspection, source and classification contracts. `src/data/ecosystem.ts` defines educational entities and directed relationships; `src/data/geography/` contains the curated public reference catalog and public-domain cartography. Pure calculations live in `src/lib/` and are tested without React.
-
-See [architecture](docs/architecture.md), [sources](docs/data-sources.md), [simulation methodology](docs/simulation-methodology.md), and [engineering decisions](docs/engineering-decisions.md).
-
-## Methodology and integrity
-
-Public sources establish that a region or company facility role exists; map positions are approximate city/region references, never verified facility coordinates. There are no fabricated capacity or utilization figures. Illustrative architecture, toy model calculations, published references and user-configured scenarios carry separate classifications. A location-level badge does not certify unknown fields. Supported presence claims cite individual table rows and become stale after their 90-day review window; the app does not refresh review dates automatically. Assumptions are visible in the interface.
-
-For an IT-bounded request factor: IT kWh = requests × Wh/request ÷ 1,000; facility kWh = IT kWh × PUE. For a facility-bounded factor, facility energy is supplied directly and IT energy is recovered by dividing by PUE. Direct water uses liters per IT kWh; upstream electricity water and carbon use facility kWh. Period is applied once. Token count does not secretly change an independently supplied per-request energy factor.
-
-## Maintain evidence and definitions
-
-`src/data/knowledge/` is the shared source/claim/term registry. Keep aliases, definitions, related terms and citations there; the glossary reuses it. Source scope remains visible in explanation cards and inspector details. Only claim-level human review can support a factual assertion; a successful HTTP response cannot.
-
-`npm run data:check` fails for missing or dangling evidence, ambiguous aliases, malformed URLs, future dates and expired geographic reviews. `npm run data:links` writes `test-results/source-links.json`; 404/410 documents fail the check, while blocked requests/timeouts are listed for manual review. `.github/workflows/knowledge.yml` runs clean-checkout integrity/build checks on changes and weekly; scheduled/manual runs also produce a source-link artifact. The workflow has not run remotely because this repository has no configured remote.
-
-On the December 3 audit, all 20 source URLs were checked: 19 successful responses, TSMC blocked automated access with HTTP 403, no 404/410 responses. This does not replace the earlier content review or certify every educational sentence. See [the evidence/explanations proposal](docs/proposals/2026-12-03-data-verification-and-term-explanations.md) and [data sources](docs/data-sources.md).
-
-![NVIDIA explanation card](docs/screenshots/definition-nvidia-1440.png)
-
-## Deploy
-
-This repository is **not published or deployed by this implementation**. When ready, import it into Vercel as a standard Next.js project with build command `npm run build`; no runtime secrets are needed. Alternatively:
-
-```bash
-npm ci
 npm run build
 npm start
 ```
 
-A Node-capable host can serve the production app on port 3005. Geography and educational datasets are bundled; there is no tile server dependency. Public citations open external sources only when requested by the visitor.
+A live app deployment is separate from this source repository.
 
-## Trade-offs and limitations
+## Check the work
 
-- Reliable interactive SVG replaces full 3D/WebGL. It is a schematic teaching tool, not a digital twin. Hardware layouts and scheduling examples are conceptual.
-- Geography is a curated, non-exhaustive reference set with three meaningful layers. Power grids, water stress, cable routes and company-specific consumption are not inferred or fabricated.
-- Word/punctuation splitting is illustrative, not a production BPE tokenizer. Embeddings, attention inputs, logits and responses are toy examples, not model outputs. Architectural stages are simplified; the app does not train a language model.
-- The cluster assignment experiment demonstrates replicas versus sharding, not a production scheduler. The context budget is a simplified input/output allocation.
-- Environmental calculations cover operational electricity, direct cooling consumption and upstream electricity water/carbon. They exclude embodied impacts, location-specific weather, marginal grid behavior, hardware capacity sizing and lifecycle assessment. Sensitivity bands are user-chosen scenarios, not statistical confidence intervals.
-- Only text generation has a full journey. Image generation, RAG/tool agents, on-device journeys, historical trends, live ingestion, full evaluation lab, provider benchmarks and real tracing remain future work.
+```bash
+npm test                  # Calculations, state, navigation and reviewed content
+npm run data:check        # Evidence integrity, review snapshots and freshness
+npm run typecheck
+npm run lint
+npm run format:check
+npm run build
+npx playwright install chromium
+npm run test:e2e          # Browser interactions and responsive layouts
+```
 
-## Cross-agent continuity
+After building, use `ATLAS_PRODUCTION_TESTS=1 npm run test:e2e` to test a production server. Playwright uses port 3005 and can reuse an existing server; check that it belongs to this project before running the tests. CI requires its own test server.
 
-Read [AGENTS.md](AGENTS.md), [PROGRESS.md](PROGRESS.md), and [current plan](docs/ai/CURRENT_PLAN.md) before work. `CLAUDE.md` imports the shared instructions. Architectural decisions and rationale belong in `docs/engineering-decisions.md`; preserve existing agent work and use isolated worktrees for simultaneous tasks.
+The completed factual-review integration passed 79 unit tests, 32 data checks and 17 production browser scenarios. See the [verification report](docs/qa/2026-12-04-factual-review.md) for the tested scope and remaining release work. GitHub Actions runs integrity and build checks; scheduled and manual runs also check source links. `npm run data:links` runs that optional network check locally. A working link does not establish that a claim is true.
 
-## License and attribution
+## Sources and limits
 
-Application code and authored educational content: [MIT](LICENSE). Natural Earth cartography is public domain, bundled via world-atlas; see [geography attribution](src/data/geography/README.md). Public documentation is linked as reference, not copied as a dataset. No provider affiliation is implied.
+This is an educational model of the ecosystem. Map positions are approximate city or region references. Hardware layouts, scheduling examples, embeddings and model responses are illustrative. The tokenizer is a teaching example, and the app does not train or call a language model.
+
+Resource estimates depend on the factors you choose. They cover assumed electricity use, cooling-water consumption and electricity-related water and emissions. They do not establish a provider's per-request footprint or a full lifecycle assessment. Changing token counts alone does not change the independently supplied energy-per-request factor.
+
+The editorial review covers 425 fields across terminology, infrastructure, model behavior and environmental accounting. It was assisted by agents and is not independent expert certification. Unknown operational values and unresolved claims remain labeled. See [sources](docs/data-sources.md), [review scope](docs/reviews/FACT_CHECK_PLAN.md) and the in-app evidence disclosures.
+
+## Development notes
+
+Codex and Claude Code both contributed to development. [AGENTS.md](AGENTS.md) is the shared source of project instructions; [PROGRESS.md](PROGRESS.md) and the [current plan](docs/ai/CURRENT_PLAN.md) record completed work, validation and next steps.
+
+## License
+
+[MIT](LICENSE) for application code and authored content. Natural Earth cartography is public domain; see [geography attribution](src/data/geography/README.md). Reference documents are linked rather than bundled. This project is not affiliated with the providers it describes.
